@@ -179,3 +179,6 @@ html .topbar{top:132px!important}
 .card.status .gauge .n{font-size:46px;line-height:1.05;max-width:236px;text-align:center}
 .card.status .gauge .l{font-size:20px;line-height:1.3;max-width:210px;text-align:center;margin-top:10px;letter-spacing:1px}
 .card.status .big{font-size:78px}
+
+/* English hero: the moon moves to the far side from the left-aligned title, clear of the text */
+html[dir="ltr"] .screen div[style*="border-radius:50%;z-index:2;background:radial-gradient(circle at 38% 34%"]{left:230px!important;top:30px!important}
