@@ -1,0 +1,8 @@
+# test-only harness pages, never shipped
+_*.html
+harness.js
+# build output and signing material
+*.apk
+*.keystore
+android/build/
+android/assets/www/

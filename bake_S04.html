@@ -1,0 +1,245 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="base.css">
+<style>
+.s3{background:linear-gradient(180deg,#FCF7EC 0%,#F7EDD8 60%,#F1E3C8 100%)}
+.hero{position:absolute;top:0;left:0;right:0;height:700px;z-index:1;
+  background:linear-gradient(160deg,#0A4C3B 0%,#07382C 45%,#04211A 100%);
+  border-radius:0 0 64px 64px;
+  box-shadow:0 30px 60px -30px rgba(4,30,25,.7)}
+.hero:after{content:"";position:absolute;inset:0;border-radius:0 0 64px 64px;
+  background:radial-gradient(90% 70% at 82% 8%,rgba(243,217,155,.22),rgba(243,217,155,0) 60%),
+             radial-gradient(70% 60% at 12% 90%,rgba(127,216,182,.16),rgba(127,216,182,0) 60%);}
+.brand{position:absolute;top:150px;right:72px;z-index:5}
+.brand .wm{font-family:'Aref Ruqaa';font-weight:700;font-size:66px;line-height:1;
+  background:linear-gradient(180deg,#FEF6DF,#EFD49A 42%,#C8A24A 70%,#9C7526);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .tg{font-size:22px;color:rgba(247,238,220,.6);letter-spacing:2px;margin-top:8px}
+.avatar{position:absolute;top:156px;left:72px;z-index:5;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(120% 120% at 34% 26%,#FBF1DB,#DCC190);
+  border:2px solid rgba(230,201,127,.6);display:flex;align-items:center;justify-content:center;
+  font-family:'Aref Ruqaa';font-weight:700;font-size:44px;color:#0B4C3D;
+  box-shadow:0 14px 28px -12px rgba(0,0,0,.6), 0 1px 0 #fff inset}
+.avatar .dot{position:absolute;top:4px;left:6px;width:22px;height:22px;border-radius:50%;background:#FF6B4A;border:3px solid #07382C}
+.greet{position:absolute;top:300px;right:72px;left:72px;z-index:5}
+.greet h1{margin:0;font-size:64px;font-weight:600;color:#FCF7EC;line-height:1.3}
+.greet p{margin:10px 0 0;font-size:28px;color:rgba(247,238,220,.62);letter-spacing:.5px}
+
+.card{position:absolute;left:72px;right:72px;background:linear-gradient(180deg,#FFFCF4,#F7ECD6);
+  border-radius:48px;border:1.5px solid rgba(200,162,74,.4);
+  box-shadow:0 1px 0 #fff inset, 0 34px 60px -34px rgba(8,40,30,.55)}
+.status{top:452px;height:430px;z-index:10}
+.status .txt{position:absolute;top:56px;right:56px;left:330px}
+.status .eb{font-size:24px;letter-spacing:4px;color:#9A7628;font-weight:600}
+.status .big{font-family:'Aref Ruqaa';font-weight:700;font-size:86px;color:#0B3B30;line-height:1.2;margin-top:10px}
+.status .sb{font-size:29px;color:#4A5A52;line-height:1.6;margin-top:6px}
+.status .pill{position:absolute;bottom:48px;right:56px;height:72px;padding:0 30px;border-radius:36px;
+  border:1.5px solid rgba(11,76,61,.35);color:#0B4C3D;font-size:27px;font-weight:600;
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.5)}
+.gauge{position:absolute;top:46px;left:44px;width:300px;height:300px}
+.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:14px}
+.gauge .n{font-size:74px;font-weight:700;color:#0B3B30;line-height:1}
+.gauge .l{font-size:22px;color:#7A8880;margin-top:6px;letter-spacing:2px}
+
+.sect{position:absolute;right:72px;left:72px}
+.sect .h{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.sect .h .t{font-size:30px;font-weight:700;color:#0B3B30;white-space:nowrap}
+.sect .h .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(200,162,74,.55),rgba(200,162,74,0))}
+
+.next{top:948px}
+.nextcard{height:186px;border-radius:40px;background:linear-gradient(180deg,#0E5A48,#083A2E);
+  display:flex;align-items:center;gap:26px;padding:0 40px;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset, 0 -10px 22px rgba(2,16,13,.35) inset, 0 28px 46px -22px rgba(3,32,26,.6)}
+.nextcard:before{content:"";position:absolute;inset:6px;border-radius:34px;border:1.5px solid rgba(230,201,127,.35)}
+.nextcard .ic{width:96px;height:96px;border-radius:28px;background:rgba(243,217,155,.14);
+  border:1.5px solid rgba(230,201,127,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.nextcard .tx{flex:1;color:#FBF3DE}
+.nextcard .tx .a{font-size:38px;font-weight:600}
+.nextcard .tx .b{font-size:25px;color:rgba(247,238,220,.6);margin-top:8px}
+
+.tools{top:1190px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.tile{height:224px;border-radius:40px;background:linear-gradient(180deg,#FFFCF4,#F6EBD4);
+  border:1.5px solid rgba(200,162,74,.35);padding:30px 32px;position:relative;
+  box-shadow:0 1px 0 #fff inset, 0 22px 40px -30px rgba(8,40,30,.5)}
+.tile .ic{width:76px;height:76px;border-radius:24px;background:rgba(11,76,61,.07);
+  border:1px solid rgba(200,162,74,.3);display:flex;align-items:center;justify-content:center}
+.tile .t{font-size:32px;font-weight:700;color:#0B3B30;margin-top:22px}
+.tile .s{font-size:24px;color:#6B7A72;margin-top:6px}
+.tile.em{border-color:rgba(216,69,43,.4)}
+.tile.em .ic{background:rgba(255,107,74,.10);border-color:rgba(216,69,43,.3)}
+
+.lastnote{position:absolute;top:1988px;right:72px;left:72px;display:flex;align-items:center;gap:14px;
+  font-size:25px;color:#7A8880}
+.lastnote .d{width:10px;height:10px;border-radius:50%;background:#7FD8B6;box-shadow:0 0 0 5px rgba(127,216,184,.2)}
+
+.nav{position:absolute;left:0;right:0;bottom:0;height:196px;z-index:20;
+  background:rgba(252,247,236,.94);border-top:1.5px solid rgba(200,162,74,.35);
+  backdrop-filter:blur(14px);box-shadow:0 -20px 40px -30px rgba(8,40,30,.6);
+  display:flex;align-items:flex-start;justify-content:space-around;padding-top:30px}
+.nav .it{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:23px;color:#8A968E}
+.nav .it.on{color:#0B4C3D;font-weight:600}
+.nav .it.on .g{background:rgba(11,76,61,.08)}
+.nav .g{width:84px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center}
+.seal{left:64px;bottom:230px}
+</style></head>
+<body>
+<div class="screen s3 grain">
+ <div class="hero"></div>
+
+ <div class="brand"><div class="wm">نَفَس</div><div class="tg">رفيقك في الربو</div></div>
+ <div class="avatar">أ<span class="dot"></span></div>
+ <div class="greet"><h1>مساء الخير، أحمد</h1><p>النهاردة ٨ ديسمبر · الجو بارد شوية بره</p></div>
+
+ <div class="card status">
+  <div class="txt">
+   <div class="eb">نفسك النهاردة</div>
+   <div class="big">هادي</div>
+   <div class="sb">٣ أيام على التوالي من غير أعراض.<br>كمّل كده وانت ماشي زي ما الدكتور كاتب.</div>
+  </div>
+  <div class="gauge">
+   <svg width="300" height="300" viewBox="0 0 300 300">
+    <defs>
+     <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3D99B"/><stop offset="55%" stop-color="#C8A24A"/><stop offset="100%" stop-color="#9A7628"/>
+     </linearGradient>
+    </defs>
+    <circle cx="150" cy="150" r="118" fill="none" stroke="#E8DABC" stroke-width="18"
+      stroke-linecap="round" stroke-dasharray="556 742" transform="rotate(135 150 150)"/>
+    <circle cx="150" cy="150" r="118" fill="none" stroke="url(#arc)" stroke-width="18"
+      stroke-linecap="round" stroke-dasharray="472 742" transform="rotate(135 150 150)"/>
+    <g id="ticks"></g>
+   </svg>
+   <div class="val"><div class="n">٨٥</div><div class="l">من ١٠٠</div></div>
+  </div>
+  <div class="pill"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0B4C3D" stroke-width="2.4" stroke-linecap="round"/></svg>سجّل النهاردة</div>
+ </div>
+
+ <div class="sect next">
+  <div class="h"><div class="t">الخطوة الجاية</div><div class="line"></div></div>
+  <div class="nextcard">
+   <div class="ic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+     <rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="#F3D99B" stroke-width="1.8"/>
+     <path d="M8.5 9h7M8.5 13h7M8.5 17h4" stroke="#F3D99B" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+   <div class="tx"><div class="a">سجّل أعراض النهاردة</div><div class="b">٣ دقايق · ٥ أسئلة قصيرة</div></div>
+   <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M14 6l-6 6 6 6" stroke="#F3D99B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg>
+  </div>
+ </div>
+
+ <div class="sect tools">
+  <div class="h"><div class="t">أدواتك</div><div class="line"></div></div>
+  <div class="grid">
+   <div class="tile">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+      <path d="M6 3.5h9l4 4v13H6z" stroke="#0B4C3D" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M14.5 3.8v4h4" stroke="#0B4C3D" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M9 12h6M9 15.5h6M9 8.5h3" stroke="#0B4C3D" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <div class="t">خطة الدكتور</div><div class="s">زي ما هي مكتوبة</div>
+   </div>
+   <div class="tile">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+      <path d="M4 18V9M9 18V5M14 18v-6M19 18v-9" stroke="#0B4C3D" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+    <div class="t">سجل الأعراض</div><div class="s">آخر ٣٠ يوم</div>
+   </div>
+   <div class="tile em">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3v10" stroke="#D8452B" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="12" cy="18" r="2.3" fill="#D8452B"/></svg></div>
+    <div class="t">كارت الطوارئ</div><div class="s">افتحه في ثانية</div>
+   </div>
+   <div class="tile">
+    <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+      <path d="M4 6.5h16v11H9l-5 4z" stroke="#0B4C3D" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 10.5h8M8 13.5h5" stroke="#0B4C3D" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <div class="t">تقرير للدكتور</div><div class="s">يتصدّر PDF</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="lastnote"><span class="d"></span>آخر تحديث: امبارح ٩:١٥ م · من غير أي ضيق في النفس</div>
+
+ <div class="seal"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3v9" stroke="#FFF6E6" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="2.4" fill="#FFF6E6"/><path d="M4.5 6.5C3 8.3 2 10.6 2 13" stroke="#FFF6E6" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M19.5 6.5C21 8.3 22 10.6 22 13" stroke="#FFF6E6" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>طوارئ</div>
+
+ <div class="nav">
+  <div class="it on"><div class="g"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" stroke="#0B4C3D" stroke-width="1.9" stroke-linejoin="round"/></svg></div>النهاردة</div>
+  <div class="it"><div class="g"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 18V9M9 18V5M14 18v-6M19 18v-9" stroke="#8A968E" stroke-width="1.9" stroke-linecap="round"/></svg></div>سجلي</div>
+  <div class="it"><div class="g"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h9l4 4v13H6z" stroke="#8A968E" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6M9 15.5h6" stroke="#8A968E" stroke-width="1.7" stroke-linecap="round"/></svg></div>خطتي</div>
+  <div class="it"><div class="g"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="3.4" stroke="#8A968E" stroke-width="1.8"/><path d="M5 20c1.6-3.6 4-5.2 7-5.2s5.4 1.6 7 5.2" stroke="#8A968E" stroke-width="1.8" stroke-linecap="round"/></svg></div>حسابي</div>
+ </div>
+
+ <div class="statusbar" style="color:#F7EEDC;z-index:30">
+  <div>٩:٤١</div>
+  <div class="icons" style="opacity:.85">
+   <svg width="34" height="22" viewBox="0 0 34 22"><rect x="0" y="14" width="5" height="8" rx="1.5" fill="#F7EEDC"/><rect x="8" y="10" width="5" height="12" rx="1.5" fill="#F7EEDC"/><rect x="16" y="6" width="5" height="16" rx="1.5" fill="#F7EEDC"/><rect x="24" y="2" width="5" height="20" rx="1.5" fill="#F7EEDC"/></svg>
+   <svg width="30" height="22" viewBox="0 0 30 22" fill="none"><path d="M15 19.4l-2.6-2.6a3.7 3.7 0 015.2 0L15 19.4z" fill="#F7EEDC"/><path d="M8.6 13a9.2 9.2 0 0112.8 0" stroke="#F7EEDC" stroke-width="2" stroke-linecap="round"/><path d="M3.4 7.8a16.4 16.4 0 0123.2 0" stroke="#F7EEDC" stroke-width="2" stroke-linecap="round"/></svg>
+   <svg width="46" height="22" viewBox="0 0 46 22"><rect x="1" y="2" width="38" height="18" rx="5" stroke="#F7EEDC" stroke-opacity=".6" stroke-width="2" fill="none"/><rect x="4" y="5" width="30" height="12" rx="3" fill="#F7EEDC"/><rect x="41" y="7" width="3" height="8" rx="1.5" fill="#F7EEDC" opacity=".6"/></svg>
+  </div>
+ </div>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const g=document.getElementById('ticks');
+for(let i=0;i<=27;i++){
+  const a=(135+i*(270/27))*Math.PI/180;
+  const r1=142, r2=i%3===0?132:137;
+  const x1=150+Math.cos(a)*r1, y1=150+Math.sin(a)*r1, x2=150+Math.cos(a)*r2, y2=150+Math.sin(a)*r2;
+  const e=document.createElementNS(NS,'line');
+  e.setAttribute('x1',x1.toFixed(1));e.setAttribute('y1',y1.toFixed(1));
+  e.setAttribute('x2',x2.toFixed(1));e.setAttribute('y2',y2.toFixed(1));
+  e.setAttribute('stroke','#C8A24A');e.setAttribute('stroke-opacity',i<=22?.55:.25);
+  e.setAttribute('stroke-width',i%3===0?2.4:1.4);e.setAttribute('stroke-linecap','round');
+  g.appendChild(e);
+}
+</script>
+<script>(function(){
+ var CODE="S04", QUIZ=null, TF=null;
+ var NEU='background:#FFFCF4;border:1.5px solid rgba(200,162,74,.5);color:#0B4C3D';
+ var h1=document.querySelector('.ttl h1'), pp=document.querySelector('.ttl p');
+ var TITLE=h1?h1.textContent:'', SUB=pp?pp.textContent:'';
+ document.querySelectorAll('.btn').forEach(function(b){b.setAttribute('data-btn','1')});
+ document.querySelectorAll('.nav .it').forEach(function(n,i){n.setAttribute('data-nav',i)});
+ document.querySelectorAll('.seal').forEach(function(s){s.setAttribute('data-seal','1')});
+ document.querySelectorAll('.back').forEach(function(s){s.setAttribute('data-back','1')});
+ document.querySelectorAll('.body > .cd').forEach(function(c,i){
+   if(c.querySelector('svg path[d^="M15 5l-7 7"]')) c.setAttribute('data-card',i);
+   var box=c.querySelector('div[style*="border-radius:24px"]');
+   if(box){c.setAttribute('data-chk','1'); box.setAttribute('data-box','1');}
+ });
+ var opts=[].slice.call(document.querySelectorAll('.body > div')).filter(function(d){return /border-radius:44px/.test(d.getAttribute('style')||'')});
+ if(QUIZ!==null&&opts.length){
+   opts.forEach(function(d,i){
+     d.setAttribute('data-opt',i);
+     d.setAttribute('style',NEU+';border-radius:44px;padding:50px 54px;font-size:50px;font-weight:600;margin-bottom:28px;box-shadow:0 22px 40px -24px rgba(60,40,10,.4);display:flex;justify-content:space-between');
+     /* keep span in place so token indices stay stable; tick is stripped later */
+     if(i===QUIZ) d.setAttribute('data-correct','1');
+   });
+ }
+ if(TF!==null){
+   var tfs=[].slice.call(document.querySelectorAll('.body div[style*="border-radius:50px"]')).filter(function(d){return /^(صح|غلط)$/.test(d.textContent.trim())});
+   tfs.forEach(function(d){
+     var v=d.textContent.trim()==='صح';
+     d.setAttribute('data-tf',v?'1':'0');
+     d.setAttribute('style','flex:1;border-radius:50px;padding:70px 20px;text-align:center;background:#FFFCF4;color:#0B4C3D;font-size:62px;font-weight:700;border:2px solid rgba(200,162,74,.6)');
+     if(v===TF) d.setAttribute('data-correct','1');
+   });
+ }
+ function finish(){
+   var map={},n=0;
+   var walk=document.createTreeWalker(document.querySelector('.screen'),NodeFilter.SHOW_TEXT,{acceptNode:function(t){
+      if(t.parentElement.closest('script')) return NodeFilter.FILTER_REJECT;
+      if(t.parentElement.hasAttribute('data-box')) return NodeFilter.FILTER_REJECT;
+      if(!t.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+   var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+   nodes.forEach(function(t){var k=CODE+'_'+(n++); map[k]=t.nodeValue; t.nodeValue='{{'+k+'}}';});
+   var st=[].map.call(document.querySelectorAll('head style'),function(x){return x.textContent}).join('\n');
+   var payload={code:CODE,title:TITLE,sub:SUB,html:document.querySelector('.screen').innerHTML,styles:st,map:map};
+   document.title='OUT:'+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+ }
+ var ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+ ready.then(function(){return new Promise(function(r){setTimeout(r,900);});}).then(finish);
+})();
+</script></body></html>
+

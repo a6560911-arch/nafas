@@ -1,0 +1,15 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="app.css">
+</head><body><div id="stage"><div id="wrap"></div></div>
+<script src="screens.js"></script><script src="content.js"></script>
+<script>
+var s=window.SCREENS.filter(function(x){return x.code==='S04'})[0];
+var el=document.createElement('div'); el.className='screen page grain'; el.innerHTML=s.html.replace(/\{\{(\w+)\}\}/g,function(m,k){return window.CONTENT[k]||''});
+document.getElementById('wrap').appendChild(el);
+setTimeout(function(){
+ var r=el.getBoundingClientRect();
+ var b=el.querySelector('.body'); var rb=b?b.getBoundingClientRect():null;
+ var t=el.querySelector('.ttl'); var rt=t?t.getBoundingClientRect():null;
+ document.title='OUT:w='+r.width+' h='+r.height+' body='+(rb?rb.width+'x'+rb.height:'none')+' ttl='+(rt?rt.width+'x'+rt.height+'@'+rt.top:'none')+' cs='+getComputedStyle(el).width+' n='+el.children.length;
+},600);
+</script></body></html>
