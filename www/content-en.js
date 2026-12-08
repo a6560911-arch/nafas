@@ -422,7 +422,7 @@ window.CONTENT={
   /* == A14 -- تعديل الخطة مع الدكتور وتسجيل التعديل */
   "A14_0": "9:41",
   "A14_1": "Emergency",
-  "A14_2": "Edit your plan",
+  "A14_2": "Your plan",
   "A14_3": "With your doctor only",
   "A14_4": "No plan saved yet",
   "A14_5": "",
