@@ -66,20 +66,35 @@ class _SortGameScreenState extends State<SortGameScreen> {
 
             // the card to sort
             Positioned(
-              top: 620,
+              top: 560,
               left: 72,
               right: 72,
               child: NafasCard(
-                padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 56),
+                padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 34),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (item?.icon != null)
-                      SvgPicture.asset(item!.icon!, width: 110, height: 110),
-                    if (item?.icon != null) const SizedBox(width: 30),
                     Expanded(
-                      child: Text(item?.title != null ? c.t(item!.title!) : c.t('C08_5'),
-                          style: const TextStyle(
-                              fontFamily: NafasFonts.body, fontSize: 66, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset('assets/svg/icons/C08_card.svg', width: 110, height: 110),
+                          const SizedBox(height: 10),
+                          Text(c.t('C08_5'),
+                              style: const TextStyle(
+                                  fontFamily: NafasFonts.body, fontSize: 70, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: 128,
+                      height: 128,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(center: Alignment(-0.4, -0.5), colors: [Color(0xFF0E5A48), Color(0xFF06342A)]),
+                        boxShadow: [BoxShadow(color: Color(0x8005201A), offset: Offset(0, 16), blurRadius: 26, spreadRadius: -12)],
+                      ),
+                      child: Center(child: SvgPicture.asset('assets/svg/icons/C08_med.svg', width: 64, height: 64)),
                     ),
                   ],
                 ),
@@ -88,7 +103,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
 
             // the two answers
             Positioned(
-              top: 880,
+              top: 960,
               left: 72,
               right: 72,
               child: Row(
@@ -117,13 +132,12 @@ class _SortGameScreenState extends State<SortGameScreen> {
 
             HeroPanel(code: 'C08'),
 
-            if (_picked != null)
-              Positioned(
+            Positioned(
                 left: 88,
                 right: 88,
                 bottom: 150,
                 child: NafasButton(
-                  label: c.t('C08_11'),
+                  label: c.t('UI_NEXT'),
                   tone: NafasButtonTone.gold,
                   onTap: () => openScreen(context, nextScreen('C08')),
                 ),

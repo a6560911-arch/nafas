@@ -9,13 +9,17 @@ class BreathingOrb extends StatefulWidget {
     super.key,
     required this.inLabel,
     required this.outLabel,
-    this.size = 620,
+    this.size = 700,
+    this.labelSize = 100,
+    this.subSize = 44,
     this.running = true,
   });
 
   final String inLabel;
   final String outLabel;
   final double size;
+  final double labelSize;
+  final double subSize;
   final bool running;
 
   @override
@@ -71,16 +75,34 @@ class _BreathingOrbState extends State<BreathingOrb> with SingleTickerProviderSt
               ],
               stops: const [0.0, 0.65, 1.0],
             ),
+            border: Border.all(color: const Color(0xFFE6C97F), width: 3),
             boxShadow: [
               BoxShadow(color: const Color(0x4D8FD8C2), blurRadius: 60 * scale, spreadRadius: 10 * scale),
               const BoxShadow(color: Color(0x4002100D), offset: Offset(0, 30), blurRadius: 60, spreadRadius: -20),
             ],
           ),
           child: Center(
-            child: Text(
-              inhaling ? widget.inLabel : widget.outLabel,
-              style: const TextStyle(
-                  fontFamily: NafasFonts.body, fontSize: 62, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D)),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(widget.inLabel,
+                    style: TextStyle(
+                        fontFamily: NafasFonts.display,
+                        fontSize: widget.labelSize,
+                        fontWeight: FontWeight.w700,
+                        height: 1.1,
+                        color: const Color(0xFF0B4C3D))),
+                if (widget.outLabel.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 18, right: 0, left: 0),
+                    child: Text(widget.outLabel,
+                        style: TextStyle(
+                            fontFamily: NafasFonts.body,
+                            fontSize: widget.subSize,
+                            color: const Color(0xFF4C5B53))),
+                  ),
+              ],
             ),
           ),
         );

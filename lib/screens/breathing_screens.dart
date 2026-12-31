@@ -36,7 +36,7 @@ class MeetScreen extends StatelessWidget {
             const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
             _header(context, 'C02_2', 'C02_3'),
             Positioned(
-              top: 700,
+              top: 630,
               left: 0,
               right: 0,
               child: Center(child: BreathingOrb(inLabel: c.t('C02_4'), outLabel: c.t('C02_5'))),
@@ -46,7 +46,7 @@ class MeetScreen extends StatelessWidget {
               left: 88,
               right: 88,
               bottom: 150,
-              child: NafasButton(label: c.t('C02_6'), onTap: () => openScreen(context, 'C03')),
+              child: NafasButton(label: c.t('C02_6'), tone: NafasButtonTone.gold, onTap: () => openScreen(context, 'C03')),
             ),
           ],
         ),
