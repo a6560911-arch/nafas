@@ -174,6 +174,8 @@ class SpecScreen extends StatelessWidget {
     final tappable = kCardTargets[spec.code] != null;
 
     final inner = switch (card.type) {
+      'num' => _numCard(card, c),
+      'check' => _checkCard(card, c),
       'icon' => _iconCard(card, c),
       'med' => _medCard(card, c),
       'pills' => _pillsCard(card, c),
@@ -181,9 +183,78 @@ class SpecScreen extends StatelessWidget {
       _ => _textCard(card, c),
     };
 
-    return NafasCard(
-      onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
-      child: inner,
+    return Container(
+      decoration: card.accent != null
+          ? BoxDecoration(border: Border(right: BorderSide(color: _color(card.accent, NafasColors.gold), width: 18)))
+          : null,
+      child: NafasCard(
+        onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
+        child: inner,
+      ),
+    );
+  }
+
+  /// A numbered step: the number in a coloured disc, then the line.
+  Widget _numCard(CardSpec card, Content c) {
+    final coral = card.tone == 'coral';
+    return Row(
+      children: [
+        Container(
+          width: 92,
+          height: 92,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: coral
+                ? const RadialGradient(center: Alignment(-0.36, -0.52), radius: 1.2, colors: [Color(0xFFFF8E6B), Color(0xFFD8452B)])
+                : const LinearGradient(begin: Alignment(-0.6, -0.8), end: Alignment(0.6, 0.8), colors: [Color(0xFF145F4B), NafasColors.hero]),
+            border: Border.all(color: NafasColors.gold2, width: 2),
+          ),
+          child: Center(
+            child: card.icon != null
+                ? SvgPicture.asset(card.icon!, width: 46, height: 46)
+                : Text(card.glyph != null ? c.t(card.glyph!) : '',
+                    style: const TextStyle(
+                        fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+          ),
+        ),
+        const SizedBox(width: 26),
+        Expanded(
+          child: Text(card.title != null ? c.t(card.title!) : '',
+              style: TextStyle(
+                  fontFamily: NafasFonts.body, fontSize: 46, height: 1.4, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        ),
+      ],
+    );
+  }
+
+  /// A checkable line: the gold-bordered box and the item.
+  Widget _checkCard(CardSpec card, Content c) {
+    return Row(
+      children: [
+        Container(
+          width: 80,
+          height: 80,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: card.checked
+                ? const LinearGradient(colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)])
+                : null,
+            color: card.checked ? null : const Color(0xFFFFFCF4),
+            border: Border.all(color: card.checked ? NafasColors.gold2 : NafasColors.gold, width: card.checked ? 2 : 3),
+          ),
+          child: Center(
+            child: card.checked
+                ? const Text('✓', style: TextStyle(fontSize: 44, color: Colors.white, height: 1))
+                : const SizedBox.shrink(),
+          ),
+        ),
+        const SizedBox(width: 24),
+        Expanded(
+          child: Text(card.title != null ? c.t(card.title!) : '',
+              style: const TextStyle(
+                  fontFamily: NafasFonts.body, fontSize: 46, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        ),
+      ],
     );
   }
 

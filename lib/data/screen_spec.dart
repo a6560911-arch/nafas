@@ -2,7 +2,7 @@
 /// hand-drawn kit: a round icon and text, a medicine-circle and text, a row of
 /// answer pills, or a full-width illustration.
 class CardSpec {
-  const CardSpec({required this.type, this.glyph, this.title, this.body, this.icon, this.pills = const []});
+  const CardSpec({required this.type, this.glyph, this.title, this.body, this.icon, this.pills = const [], this.accent, this.tone, this.checked = false});
 
   final String type;
   final String? glyph;
@@ -10,6 +10,9 @@ class CardSpec {
   final String? body;
   final String? icon;
   final List<String> pills;
+  final String? accent;
+  final String? tone;
+  final bool checked;
 }
 
 /// Everything one screen needs to draw itself.
