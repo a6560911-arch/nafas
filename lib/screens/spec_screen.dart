@@ -368,7 +368,13 @@ class SpecScreen extends StatelessWidget {
     return v == null ? fallback : Color(0xFF000000 | v);
   }
 
+  /// The live app hands each screen its own tab index (`NAV(n)`), and screens
+  /// that are not tabs of their own still light one up.
+  static const _navIndexFor = {'A13': 2, 'A19': 2, 'S05': 0, 'S08': 2, 'S09': 1, 'S11': 3};
+
   int _navIndex(String path, String code) {
+    final fixed = _navIndexFor[code];
+    if (fixed != null) return fixed;
     final dest = kNavDestinations[path] ?? kNavDestinations['adult']!;
     final i = dest.indexOf(code);
     return i < 0 ? 0 : i;
