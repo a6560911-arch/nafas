@@ -24,6 +24,11 @@ class _LaunchScreenState extends State<LaunchScreen> {
   }
 
   Future<void> _start() async {
+    // if the clip cannot play for any reason, the app still opens
+    Future.delayed(const Duration(milliseconds: 2600), () {
+      final v = _c?.value;
+      if (_c == null || !v!.isInitialized || !v.isPlaying) _finish();
+    });
     final c = VideoPlayerController.asset('assets/videos/splash.mp4');
     _c = c;
     try {
