@@ -476,9 +476,15 @@ class _Seal extends StatelessWidget {
             height: 30,
           ),
           const SizedBox(height: 2),
-          Text(label,
-              style: TextStyle(
-                  fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+            ),
+          ),
         ],
       ),
     );
