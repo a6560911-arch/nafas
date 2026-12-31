@@ -757,7 +757,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     ],
   ),
   'C09': ScreenSpec(
-    code: 'C09', title: 'C09_2', sub: 'C09_3', cta: null, bubble: 'C09_9',
+    code: 'C09', title: 'C09_2', sub: 'C09_3', cta: 'UI_NEXT', bubble: 'C09_9',
     time: 'C09_0', seal: 'C09_1', hasNav: false, hasBack: false, hasMascot: true,
     bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
     bgHeight: 500.0, pageTop: null, pageBottom: null,
@@ -799,7 +799,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: 'opt', options: ['C12_5', 'C12_6', 'C12_8'],
     cards: [
-      CardSpec(type: 'med', glyph: null, title: 'C12_4', body: null, icon: 'assets/svg/icons/C12_0.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'C12_4', body: null, icon: null, pills: [], accent: null, tone: null, checked: false),
     ],
   ),
   'C13': ScreenSpec(

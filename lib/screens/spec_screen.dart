@@ -11,6 +11,7 @@ import '../widgets/chrome_bar.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
 import '../widgets/nav_bar.dart';
+import 'journey_map_screen.dart';
 
 /// Draws any of the content screens from its spec: header art, title, the
 /// cards of that screen, «نَفّوس» with his line, the bottom bar and the button.
@@ -76,6 +77,7 @@ class SpecScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (spec.code == 'S06') return const JourneyMapScreen();
     final app = AppScope.of(context);
     final c = app.content;
     final navIndex = _navIndex(app.path, spec.code);
@@ -100,6 +102,13 @@ class SpecScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            // screens the live app draws as one full-height scene (the
+            // journey map) carry it behind everything else
+            if (spec.code == 'S06')
+              Positioned.fill(
+                child: SvgPicture.asset('assets/svg/scenes/S06.svg', fit: BoxFit.cover),
+              ),
 
             // the screen's own drawn header
             if (spec.bgHeight > 0)
@@ -506,7 +515,7 @@ class SpecScreen extends StatelessWidget {
               if (card.title != null)
                 Text(c.t(card.title!),
                     style: TextStyle(
-                        fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                        fontFamily: NafasFonts.body, fontSize: 50, height: 1.2, fontWeight: FontWeight.w700, color: NafasColors.ink)),
               if (card.body != null) ...[
                 const SizedBox(height: 8),
                 Text(c.t(card.body!),
@@ -622,7 +631,7 @@ class SpecScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(c.t(card.title!),
-                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, height: 1.2, fontWeight: FontWeight.w700, color: NafasColors.ink)),
               const SizedBox(height: 6),
               Text(c.t(card.body!),
                   style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
@@ -675,7 +684,7 @@ class SpecScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(c.t(card.title!),
-            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, height: 1.2, fontWeight: FontWeight.w700, color: NafasColors.ink)),
         const SizedBox(height: 26),
         Row(
           children: [
@@ -741,7 +750,7 @@ class SpecScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(c.t(card.title!),
-                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, height: 1.2, fontWeight: FontWeight.w700, color: NafasColors.ink)),
           ),
         ...rows,
       ],
