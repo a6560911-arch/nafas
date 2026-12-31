@@ -17,6 +17,14 @@ import '../widgets/nav_bar.dart';
 /// The six screens the live app leaves without the gold flourish.
 const _noOrnament = {'S01', 'S04', 'S06', 'C01', 'C05', 'V01'};
 
+/// The screens whose main button the live app draws in gold.
+const _goldCta = {
+  'A01a', 'A01b', 'A01c', 'A02', 'A04a', 'A04b', 'A04c', 'A07a', 'A07b',
+  'A07c', 'A07d', 'A08', 'A09a', 'A09b', 'A11', 'A14', 'A16', 'A20', 'C02',
+  'C04', 'C06', 'C10', 'C12', 'C14', 'C16', 'C17', 'C18', 'P06', 'P08', 'P11',
+  'P12', 'P13', 'P14', 'P15', 'P20', 'P22', 'S03', 'S09', 'S10', 'S12',
+};
+
 /// The gold rule with its diamond, drawn under the title.
 class _OrnamentRule extends StatelessWidget {
   const _OrnamentRule();
@@ -185,7 +193,13 @@ class SpecScreen extends StatelessWidget {
 
             // the app's own Continue button on screens that have no button of
             // their own and no forward card
-            if (spec.cta == null && kCardTargets[spec.code] == null && nextScreen(spec.code) != null)
+            // the live app only adds it where the screen has nothing else to
+            // tap: any card, button or choice counts as a way forward
+            if (spec.cta == null &&
+                spec.cards.isEmpty &&
+                spec.options.isEmpty &&
+                kCardTargets[spec.code] == null &&
+                nextScreen(spec.code) != null)
               Positioned(
                 left: 72,
                 right: 72,
@@ -221,13 +235,14 @@ class SpecScreen extends StatelessWidget {
                   // screens with a coral one, everything else green
                   tone: _coralCta.contains(spec.code)
                       ? NafasButtonTone.coral
-                      : (RegExp(r'^[A-Z]\d\d[a-d]$').hasMatch(spec.code) ? NafasButtonTone.gold : NafasButtonTone.green),
+                      : (_goldCta.contains(spec.code) ? NafasButtonTone.gold : NafasButtonTone.green),
                   onTap: () => _primary(context, spec.code),
                 ),
               ),
 
-            // the small "كمّل" link that sits under the button
-            if (spec.cta != null)
+            // the small underlined "كمّل" the live app puts under the two
+            // emergency screens' button
+            if (spec.cta != null && _coralCta.contains(spec.code))
               Positioned(
                 left: 0,
                 right: 0,
@@ -295,6 +310,8 @@ class SpecScreen extends StatelessWidget {
       'pills' => _pillsCard(card, c),
       'tinted' => _tintedCard(card, c),
       'rail' => _railCard(card, c),
+      'link' => _linkCard(card, c),
+      'result' => _resultCard(card, c),
       'illustration' => _illustrationCard(card, c),
       _ => _textCard(card, c),
     };
@@ -554,6 +571,43 @@ class SpecScreen extends StatelessWidget {
   }
 
   /// A full-colour treatment card: eyebrow, big title and the line under it.
+  /// A settings row: the title and its line, with a gold chevron at the end.
+  Widget _linkCard(CardSpec card, Content c) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(c.t(card.title!),
+                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              const SizedBox(height: 6),
+              Text(c.t(card.body!),
+                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+            ],
+          ),
+        ),
+        const SizedBox(width: 18),
+        const Icon(Icons.chevron_left, size: 44, color: Color(0xFFC8A24A)),
+      ],
+    );
+  }
+
+  /// The dark result card the live app shows above the button on S12.
+  Widget _resultCard(CardSpec card, Content c) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 44, vertical: 34),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF0D4A3B), Color(0xFF062E24)]),
+        borderRadius: BorderRadius.circular(44),
+        border: Border.all(color: const Color(0xFFE6C97F), width: 1.5),
+      ),
+      child: Text(c.t(card.body!),
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 36, height: 1.6, color: Color(0xFFF7EEDC))),
+    );
+  }
+
   /// The traffic-light rows on the parent's guide screen: a coloured rail with
   /// its letter on one side and the text on the other.
   Widget _railCard(CardSpec card, Content c) {

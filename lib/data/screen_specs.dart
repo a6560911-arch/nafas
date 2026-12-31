@@ -127,12 +127,12 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 420.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
-      CardSpec(type: 'icon', glyph: null, title: 'S11_3', body: 'S11_4', icon: 'assets/svg/icons/S11_0.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'S11_5', body: 'S11_6', icon: 'assets/svg/icons/S11_1.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'S11_7', body: 'S11_8', icon: 'assets/svg/icons/S11_2.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'S11_9', body: 'S11_10', icon: 'assets/svg/icons/S11_3.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'S11_11', body: 'S11_12', icon: 'assets/svg/icons/S11_4.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'S11_13', body: 'S11_14', icon: 'assets/svg/icons/S11_5.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_3', body: 'S11_4', icon: 'assets/svg/icons/S11_0.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_5', body: 'S11_6', icon: 'assets/svg/icons/S11_1.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_7', body: 'S11_8', icon: 'assets/svg/icons/S11_2.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_9', body: 'S11_10', icon: 'assets/svg/icons/S11_3.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_11', body: 'S11_12', icon: 'assets/svg/icons/S11_4.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'link', glyph: null, title: 'S11_13', body: 'S11_14', icon: 'assets/svg/icons/S11_5.svg', pills: [], accent: null, tone: null, checked: false),
     ],
   ),
   'S12': ScreenSpec(
@@ -145,6 +145,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
       CardSpec(type: 'med', glyph: null, title: 'S12_4', body: 'S12_5', icon: 'assets/svg/icons/S12_0.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'S12_6', body: 'S12_7', icon: 'assets/svg/icons/S12_1.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'S12_8', body: 'S12_9', icon: 'assets/svg/icons/S12_2.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'result', body: 'S12_10'),
     ],
   ),
   'A01': ScreenSpec(
