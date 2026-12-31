@@ -13,14 +13,16 @@ import '../navigation.dart';
 class BadgesScreen extends StatelessWidget {
   const BadgesScreen({super.key});
 
-  /// glyph, label, and whether the badge is unlocked yet.
+  /// glyph key and label key for each of the six badges. Whether a badge is
+  /// earned depends on how many stations are finished (`hookBadges()` in the
+  /// live app fills them in from the saved progress).
   static const badges = <List<String>>[
-    ['C19_4', 'C19_5', 'open'],
-    ['C19_6', 'C19_7', 'open'],
-    ['C19_8', 'C19_9', 'locked'],
-    ['C19_10', 'C19_11', 'locked'],
-    ['C19_12', 'C19_13', 'open'],
-    ['C19_14', 'C19_15', 'locked'],
+    ['C19_4', 'C19_5'],
+    ['C19_6', 'C19_7'],
+    ['C19_8', 'C19_9'],
+    ['C19_10', 'C19_11'],
+    ['C19_12', 'C19_13'],
+    ['C19_14', 'C19_15'],
   ];
 
   @override
@@ -73,7 +75,7 @@ class BadgesScreen extends StatelessWidget {
                         children: [
                           for (var i = 0; i < 3; i++) ...[
                             if (i > 0) const SizedBox(width: 20),
-                            Expanded(child: _badge(context, badges[row * 3 + i])),
+                            Expanded(child: _badge(context, badges[row * 3 + i], row * 3 + i)),
                           ],
                         ],
                       ),
@@ -82,31 +84,53 @@ class BadgesScreen extends StatelessWidget {
               ),
             ),
 
-            HeroPanel(code: 'C19'),
-
             Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: NafasNavBar(
-                labels: [c.t('S04_26'), c.t('S04_27'), c.t('S04_28'), c.t('S04_29')],
-                active: 1,
-                onTap: (i) {
-                  final dest = kNavDestinations[app.path] ?? kNavDestinations['child']!;
-                  if (dest[i] == 'C19') return;
-                  openScreen(context, dest[i]);
-                },
+              left: 72,
+              right: 72,
+              bottom: 604,
+              child: Row(
+                children: [
+                  Container(
+                    width: 132,
+                    height: 132,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(center: Alignment(-0.3, -0.4), radius: 0.9, colors: [Color(0xFFF8E3A8), Color(0xFFC29B45)]),
+                      boxShadow: [BoxShadow(color: Color(0x803C280A), offset: Offset(0, 20), blurRadius: 34, spreadRadius: -16)],
+                    ),
+                    child: Center(
+                      child: Text(c.t('C19_4'),
+                          style: TextStyle(fontFamily: NafasFonts.body, fontSize: 62, color: const Color(0xFF0B4C3D))),
+                    ),
+                  ),
+                  const SizedBox(width: 28),
+                  Expanded(
+                    child: Text(
+                      c.t('C19_16').replaceFirst(RegExp(r'[٠-٩0-9]+'), arNum(app.stationsDone.clamp(0, 6), app.isArabic)),
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: const Color(0xFF0B4C3D)),
+                    ),
+                  ),
+                ],
               ),
             ),
+
+            HeroPanel(
+              code: 'C19',
+              bubbleOverride: app.stationsDone >= 6
+                  ? (app.isArabic ? 'كل الشارات معاك!' : 'You have all the badges!')
+                  : '${app.isArabic ? 'فاضل' : ''} ${arNum((6 - app.stationsDone).clamp(0, 6), app.isArabic)} ${app.isArabic ? 'بس!' : 'to go!'}',
+            ),
+
           ],
         ),
       ),
     );
   }
 
-  Widget _badge(BuildContext context, List<String> badge) {
-    final c = AppScope.of(context).content;
-    final locked = badge[2] == 'locked';
+  Widget _badge(BuildContext context, List<String> badge, int index) {
+    final app = AppScope.of(context);
+    final c = app.content;
+    final locked = index >= app.stationsDone.clamp(0, 6);
     return Column(
       children: [
         Container(
@@ -126,7 +150,7 @@ class BadgesScreen extends StatelessWidget {
             boxShadow: const [BoxShadow(color: Color(0x803C280A), offset: Offset(0, 20), blurRadius: 34, spreadRadius: -16)],
           ),
           child: Center(
-            child: Text(c.t(badge[0]),
+            child: Text(locked ? (app.isArabic ? '؟' : '?') : '★',
                 style: TextStyle(
                     fontFamily: NafasFonts.body,
                     fontSize: 100,

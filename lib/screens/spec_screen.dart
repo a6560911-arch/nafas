@@ -33,13 +33,25 @@ const _goldCta = {
 };
 
 /// screens whose cards lead nowhere, so the live app adds its own «كمّل»
-const _deadEnd = {'A03', 'P01', 'P09'};
+const _deadEnd = {
+  'A03', 'A05', 'A06', 'A10', 'A12', 'A15', 'A17', 'A18',
+  'C03', 'C08', 'C11', 'C13', 'C15', 'C19', 'C20',
+  'P01', 'P02', 'P03', 'P04', 'P05', 'P07', 'P09', 'P10', 'P16', 'P19', 'P21',
+  'S08',
+};
 
 /// screens whose Continue pill sits up on the night panel, above «نَفّوس»
 const _panelCta = {'C09', 'P17'};
 
 /// screens whose gold button sits low, just above the night panel
 const _lowCta = {'S03', 'S10'};
+
+/// Leaves a screen for [code], first marking a child station done the way the
+/// live app does when a station's primary button is used.
+void _go(BuildContext context, String code) {
+  AppScope.of(context).markStation(code);
+  openScreen(context, code);
+}
 
 /// The gold rule with its diamond, drawn under the title.
 class _OrnamentRule extends StatelessWidget {
@@ -243,7 +255,7 @@ class SpecScreen extends StatelessWidget {
                         height: 132,
                         child: NafasButton(
                           label: c.t('UI_NEXT'),
-                          onTap: () => openScreen(context, nextScreen(spec.code)),
+                          onTap: () => _go(context, nextScreen(spec.code)),
                         ),
                       ),
                     ),
@@ -256,7 +268,7 @@ class SpecScreen extends StatelessWidget {
                         height: 150,
                         radius: 75,
                         fontSize: 46,
-                        onTap: () => openScreen(context, 'V01'),
+                        onTap: () => _go(context, 'V01'),
                       ),
                     ),
                 ],
@@ -278,7 +290,7 @@ class SpecScreen extends StatelessWidget {
                 bottom: spec.code == 'S08' ? 260 : 520,
                 height: 132,
                 child: GestureDetector(
-                  onTap: () => openScreen(context, nextScreen(spec.code)!),
+                  onTap: () => _go(context, spec.code == 'S08' ? 'A13' : nextScreen(spec.code)!),
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(66),
@@ -321,7 +333,7 @@ class SpecScreen extends StatelessWidget {
                 right: 0,
                 bottom: (spec.hasNav ? 236 : 96) - 54,
                 child: GestureDetector(
-                  onTap: () => openScreen(context, nextScreen(spec.code)),
+                  onTap: () => _go(context, nextScreen(spec.code)),
                   child: Text(c.t('UI_NEXT'),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w600, color: NafasColors.muted)),

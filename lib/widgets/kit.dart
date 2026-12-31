@@ -392,3 +392,13 @@ class NafasTitle extends StatelessWidget {
     );
   }
 }
+
+
+/// The live app prints numbers in Arabic-Indic digits when the app is in
+/// Arabic (`arDigits()`), plain digits in English.
+String arNum(int n, bool ar) {
+  final d = n.toString();
+  if (!ar) return d;
+  const map = {'0': '٠', '1': '١', '2': '٢', '3': '٣', '4': '٤', '5': '٥', '6': '٦', '7': '٧', '8': '٨', '9': '٩'};
+  return d.split('').map((ch) => map[ch] ?? ch).join();
+}

@@ -7,13 +7,21 @@ import '../theme/nafas_theme.dart';
 
 /// The dark green panel that closes most screens: night sky, «نَفّوس» standing
 /// on it, and his speech bubble. Geometry comes from the running app.
+/// Mascot drawings whose SVG uses filters, which flutter_svg drops: those are
+/// baked to PNG from the same artwork so «نَفّوس» still shows up.
+const _pngMascots = {'C19'};
+
 class HeroPanel extends StatelessWidget {
-  const HeroPanel({super.key, required this.code, this.bubbleOpacity = 1});
+  const HeroPanel({super.key, required this.code, this.bubbleOpacity = 1, this.bubbleOverride});
 
   final String code;
 
   /// The quiz screens keep «نَفّوس»'s line hidden until the answer is right.
   final double bubbleOpacity;
+
+  /// Screens whose line carries live progress (C19 counts the badges left)
+  /// replace the stored copy at run time.
+  final String? bubbleOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +45,12 @@ class HeroPanel extends StatelessWidget {
               top: m[1],
               width: m[2],
               height: m[3],
-              child: SvgPicture.asset('assets/svg/panels/${code}_pm.svg', fit: BoxFit.contain),
+              child: _pngMascots.contains(code)
+                  ? Image.asset('assets/img/${code}_pm.png', fit: BoxFit.contain)
+                  : SvgPicture.asset('assets/svg/panels/${code}_pm.svg', fit: BoxFit.contain),
             ),
           for (final b in spec.bubbles)
-            if (c.t(b.key).trim().isNotEmpty)
+            if ((bubbleOverride ?? c.t(b.key)).trim().isNotEmpty)
             Positioned(
               left: b.left,
               right: b.right,
@@ -66,7 +76,7 @@ class HeroPanel extends StatelessWidget {
                     BoxShadow(color: Color(0x99000000), offset: Offset(0, 22), blurRadius: 40, spreadRadius: -18)
                   ],
                 ),
-                child: Text(c.t(b.key),
+                child: Text(bubbleOverride ?? c.t(b.key),
                     style: TextStyle(
                         fontFamily: NafasFonts.body,
                         fontSize: b.fontSize,

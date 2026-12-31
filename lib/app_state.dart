@@ -42,6 +42,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  final Set<String> _stations = {};
+
+  /// The live app marks a station done the moment its primary button is used.
+  int get stationsDone => _stations.length;
+
+  void markStation(String code) {
+    if (!code.startsWith('C') || code == 'C01') return;
+    if (_stations.add(code)) notifyListeners();
+  }
+
   void setPath(String v) {
     _path = v;
     notifyListeners();

@@ -109,6 +109,9 @@ class _SortGameScreenState extends State<SortGameScreen> {
               right: 72,
               child: Row(
                 children: [
+                  // the live app paints the two answers green (left) and red
+                  // (right) regardless of which one is right; the answer for
+                  // «غبار» is «بيزعّل نفسي».
                   Expanded(child: _answer(0, c.t('C08_6'), const [Color(0xFFF2603E), Color(0xFFC93E22)])),
                   const SizedBox(width: 26),
                   Expanded(child: _answer(1, c.t('C08_7'), const [Color(0xFF3E9B6E), Color(0xFF1E6A4B)])),
@@ -151,7 +154,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
 
   Widget _answer(int index, String label, List<Color> colors) {
     final picked = _picked == index;
-    final right = index == 0; // «بيزعّل نفسي» is the answer for the first item
+    final right = index == 0; // index 0 is «بيزعّل نفسي», the answer
     final showState = picked;
     return GestureDetector(
       onTap: () => setState(() {
