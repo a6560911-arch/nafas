@@ -66,10 +66,12 @@ class _SortGameScreenState extends State<SortGameScreen> {
 
             // the card to sort
             Positioned(
-              top: 560,
+              top: 555,
               left: 72,
               right: 72,
-              child: NafasCard(
+              child: Transform.rotate(
+                angle: -0.035,
+                child: NafasCard(
                 padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 34),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -97,13 +99,14 @@ class _SortGameScreenState extends State<SortGameScreen> {
                       child: Center(child: SvgPicture.asset('assets/svg/icons/C08_med.svg', width: 64, height: 64)),
                     ),
                   ],
+                  ),
                 ),
               ),
             ),
 
             // the two answers
             Positioned(
-              top: 960,
+              top: 985,
               left: 72,
               right: 72,
               child: Row(
@@ -135,10 +138,10 @@ class _SortGameScreenState extends State<SortGameScreen> {
             Positioned(
                 left: 88,
                 right: 88,
-                bottom: 150,
+                bottom: 500,
                 child: NafasButton(
                   label: c.t('UI_NEXT'),
-                  tone: NafasButtonTone.gold,
+                  tone: NafasButtonTone.green,
                   onTap: () => openScreen(context, nextScreen('C08')),
                 ),
               ),
