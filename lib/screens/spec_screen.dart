@@ -14,6 +14,12 @@ import '../widgets/nav_bar.dart';
 
 /// Draws any of the content screens from its spec: header art, title, the
 /// cards of that screen, «نَفّوس» with his line, the bottom bar and the button.
+Color _hexColor(String? v, Color fallback) {
+  final t = (v ?? '').trim();
+  if (!t.startsWith('#') || t.length != 7) return fallback;
+  return Color(int.parse(t.replaceFirst('#', '0xFF')));
+}
+
 /// The six screens the live app leaves without the gold flourish.
 const _noOrnament = {'S01', 'S04', 'S06', 'C01', 'C05', 'V01'};
 
@@ -175,6 +181,19 @@ class SpecScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 26),
                       child: _alertCard(_alerts[spec.code]!, c),
                     ),
+                  // A05's own button sits in the flow, under the result card
+                  if (spec.code == 'A05')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 40),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 132,
+                        child: NafasButton(
+                          label: c.t('UI_NEXT'),
+                          onTap: () => openScreen(context, nextScreen(spec.code)),
+                        ),
+                      ),
+                    ),
                   // the live app hangs a "watch the video" bar off this station
                   if (spec.code == 'C13')
                     Padding(
@@ -311,6 +330,10 @@ class SpecScreen extends StatelessWidget {
       'tinted' => _tintedCard(card, c),
       'rail' => _railCard(card, c),
       'link' => _linkCard(card, c),
+      'scale' => _scaleCard(card, c),
+      'kv' => _kvCard(card, c),
+      'qrow' => _qrowCard(card, c),
+      'svg' => _svgCard(card, c),
       'result' => _resultCard(card, c),
       'illustration' => _illustrationCard(card, c),
       _ => _textCard(card, c),
@@ -603,8 +626,154 @@ class SpecScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(44),
         border: Border.all(color: const Color(0xFFE6C97F), width: 1.5),
       ),
-      child: Text(c.t(card.body!),
-          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 36, height: 1.6, color: Color(0xFFF7EEDC))),
+      child: Column(
+        crossAxisAlignment: card.title == null ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        children: [
+          if (card.eyebrow != null)
+            Text(c.t(card.eyebrow!),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 36, height: 1.6, color: Color(0xFFF3D99B))),
+          if (card.title != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(c.t(card.title!),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 64, fontWeight: FontWeight.w700, color: Color(0xFFFCF7EC))),
+            ),
+          if (card.body != null)
+            Text(c.t(card.body!),
+                textAlign: card.title == null ? TextAlign.start : TextAlign.center,
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 36, height: 1.6, color: card.title == null ? const Color(0xFFF7EEDC) : const Color(0xD9F7EEDC))),
+        ],
+      ),
+    );
+  }
+
+  /// The 1-5 scale rows: the question, then its bars with the picked ones lit.
+  Widget _scaleCard(CardSpec card, Content c) {
+    final on = (card.tone ?? '').split(',');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(c.t(card.title!),
+            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        const SizedBox(height: 26),
+        Row(
+          children: [
+            for (var i = 0; i < card.pills.length; i++) ...[
+              if (i > 0) const SizedBox(width: 10),
+              Expanded(
+                child: Container(
+                  height: 100,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    gradient: i < on.length && on[i] == 'on'
+                        ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)])
+                        : null,
+                    color: i < on.length && on[i] == 'on' ? null : const Color(0xFFE6DCC4),
+                  ),
+                  child: Text(c.t(card.pills[i]),
+                      style: TextStyle(
+                          fontFamily: NafasFonts.body,
+                          fontSize: 40,
+                          fontWeight: FontWeight.w700,
+                          color: i < on.length && on[i] == 'on' ? Colors.white : const Color(0xFF8A7439))),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// A small table of label and value rows, the way the live app shows dates
+  /// and numbers.
+  Widget _kvCard(CardSpec card, Content c) {
+    final colours = (card.tone ?? '').split(',');
+    final rows = <Widget>[];
+    for (var i = 0; i + 1 < card.pills.length; i += 2) {
+      final ci = i ~/ 2;
+      rows.add(Container(
+        padding: const EdgeInsets.symmetric(vertical: 30),
+        decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: Color(0x59C8A24A), width: 1.5))),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(c.t(card.pills[i]),
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 40, color: Color(0xFF4C5B53))),
+            ),
+            Text(c.t(card.pills[i + 1]),
+                style: TextStyle(
+                    fontFamily: NafasFonts.body,
+                    fontSize: 48,
+                    fontWeight: FontWeight.w700,
+                    color: _hexColor(ci < colours.length ? colours[ci] : null, const Color(0xFF0B4C3D)))),
+          ],
+        ),
+      ));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (card.title != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(c.t(card.title!),
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+          ),
+        ...rows,
+      ],
+    );
+  }
+
+  /// A card the live app draws as a picture: the little charts on the
+  /// breathing, medicine and stats screens.
+  Widget _svgCard(CardSpec card, Content c) {
+    final parts = (card.accent ?? '930x300').split('x');
+    final w = double.tryParse(parts.first) ?? 930;
+    final h = double.tryParse(parts.length > 1 ? parts[1] : '300') ?? 300;
+    return SizedBox(
+      width: double.infinity,
+      child: AspectRatio(
+        aspectRatio: w / h,
+        child: SvgPicture.asset(card.icon!, fit: BoxFit.contain),
+      ),
+    );
+  }
+
+  /// A yes/no question with its two answers sitting beside it.
+  Widget _qrowCard(CardSpec card, Content c) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(c.t(card.title!),
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, height: 1.5, color: NafasColors.ink)),
+        ),
+        for (var i = 0; i < card.pills.length; i++)
+          Padding(
+            padding: EdgeInsets.only(right: i == 0 ? 0 : 12, left: i == 0 ? 12 : 0),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(50),
+                gradient: i == 0
+                    ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)])
+                    : null,
+                color: i == 0 ? null : const Color(0xFFFFFCF4),
+                border: Border.all(color: i == 0 ? const Color(0xFFE6C97F) : const Color(0x80C8A24A), width: 1.5),
+              ),
+              child: Text(c.t(card.pills[i]),
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w600,
+                      color: i == 0 ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+            ),
+          ),
+      ],
     );
   }
 

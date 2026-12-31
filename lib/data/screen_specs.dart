@@ -203,10 +203,11 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
-      CardSpec(type: 'pills', glyph: null, title: 'A05_4', body: null, icon: null, pills: ['A05_5', 'A05_6'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A05_7', body: null, icon: null, pills: ['A05_8', 'A05_9'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A05_10', body: null, icon: null, pills: ['A05_11', 'A05_12'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A05_13', body: null, icon: null, pills: ['A05_14', 'A05_15'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'qrow', glyph: null, title: 'A05_4', body: null, icon: null, pills: ['A05_5', 'A05_6'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'qrow', glyph: null, title: 'A05_7', body: null, icon: null, pills: ['A05_8', 'A05_9'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'qrow', glyph: null, title: 'A05_10', body: null, icon: null, pills: ['A05_11', 'A05_12'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'qrow', glyph: null, title: 'A05_13', body: null, icon: null, pills: ['A05_14', 'A05_15'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'result', eyebrow: 'A05_16', title: 'A05_17', body: 'A05_18'),
     ],
   ),
   'A06': ScreenSpec(
@@ -228,10 +229,11 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
-      CardSpec(type: 'icon', glyph: null, title: 'A07_4', body: 'A07_4', icon: 'assets/svg/icons/A07_0.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'A07_6', body: 'A07_6', icon: 'assets/svg/icons/A07_1.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'A07_8', body: 'A07_8', icon: 'assets/svg/icons/A07_2.svg', pills: [], accent: null, tone: null, checked: false),
-      CardSpec(type: 'icon', glyph: null, title: 'A07_10', body: 'A07_10', icon: 'assets/svg/icons/A07_3.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'icon', glyph: null, title: 'A07_4', body: 'A07_5', icon: 'assets/svg/icons/A07_0.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'icon', glyph: null, title: 'A07_6', body: 'A07_7', icon: 'assets/svg/icons/A07_1.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'icon', glyph: null, title: 'A07_8', body: 'A07_9', icon: 'assets/svg/icons/A07_2.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'icon', glyph: null, title: 'A07_10', body: 'A07_11', icon: 'assets/svg/icons/A07_3.svg', pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'result', body: 'A07_12'),
     ],
   ),
   'A08': ScreenSpec(
@@ -265,6 +267,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'scale', title: 'A10_4', pills: ['A10_5', 'A10_6', 'A10_7', 'A10_8', 'A10_9', 'A10_10', 'A10_11'], tone: 'on,on,off,on,on,on,off'),
       CardSpec(type: 'med', glyph: null, title: 'A10_4', body: null, icon: 'assets/svg/icons/A10_0.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'A10_12', body: 'A10_13', icon: 'assets/svg/icons/A10_1.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'A10_14', body: 'A10_15', icon: 'assets/svg/icons/A10_2.svg', pills: [], accent: null, tone: null, checked: false),
@@ -392,6 +395,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'kv', title: 'A20_4', pills: ['A20_5', 'A20_6', 'A20_7', 'A20_8', 'A20_9', 'A20_10', 'A20_11', 'A20_12'], tone: '#B88720,#0B4C3D,#0B4C3D,#1E6A4B'),
       CardSpec(type: 'text', glyph: null, title: 'A20_4', body: null, icon: null, pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'illustration', glyph: null, title: null, body: null, icon: 'assets/svg/icons/A20_1.svg', pills: [], accent: null, tone: null, checked: false),
     ],
@@ -467,6 +471,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'kv', pills: ['P06_4', 'P06_5', 'P06_6', 'P06_7', 'P06_8', 'P06_9', 'P06_10', 'P06_11', 'P06_12', 'P06_13'], tone: '#0B4C3D,#0B4C3D,#0B4C3D,#0B4C3D,#0B4C3D'),
       CardSpec(type: 'text', glyph: null, title: null, body: null, icon: null, pills: [], accent: null, tone: null, checked: false),
     ],
   ),
@@ -515,6 +520,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'scale', title: 'P10_6', pills: ['P10_7', 'P10_8', 'P10_9', 'P10_10', 'P10_11', 'P10_12', 'P10_13'], tone: 'on,on,off,on,on,on,off'),
       CardSpec(type: 'med', glyph: null, title: 'P10_4', body: 'P10_5', icon: 'assets/svg/icons/P10_0.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'P10_6', body: null, icon: 'assets/svg/icons/P10_1.svg', pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'med', glyph: null, title: 'P10_14', body: 'P10_15', icon: 'assets/svg/icons/P10_2.svg', pills: [], accent: null, tone: null, checked: false),
