@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+
+import 'content.dart';
+
+/// What the person chose on the first screens, kept for the whole session.
+class AppState extends ChangeNotifier {
+  AppLang _lang = AppLang.ar;
+  bool _dark = false;
+  String _path = 'adult'; // adult | parent | child
+  String _name = '';
+
+  AppLang get lang => _lang;
+  bool get isDark => _dark;
+  Content get content => Content(_lang);
+  bool get isArabic => _lang == AppLang.ar;
+  String get path => _path;
+  String get name => _name;
+
+  void setLang(AppLang v) {
+    if (_lang == v) return;
+    _lang = v;
+    notifyListeners();
+  }
+
+  void toggleTheme() {
+    _dark = !_dark;
+    notifyListeners();
+  }
+
+  void toggleLang() {
+    _lang = _lang == AppLang.ar ? AppLang.en : AppLang.ar;
+    notifyListeners();
+  }
+
+  void setPath(String v) {
+    _path = v;
+    notifyListeners();
+  }
+
+  void setName(String v) {
+    _name = v;
+    notifyListeners();
+  }
+}
+
+/// Reachable from any screen: `AppScope.of(context)`.
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child}) : super(notifier: state);
+
+  static AppState of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope is missing above this widget');
+    return scope!.notifier!;
+  }
+}

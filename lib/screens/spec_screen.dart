@@ -1,0 +1,389 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../app_state.dart';
+import '../content.dart';
+import '../data/screen_spec.dart';
+import '../navigation.dart';
+import '../theme/nafas_theme.dart';
+import '../widgets/design_canvas.dart';
+import '../widgets/chrome_bar.dart';
+import '../widgets/kit.dart';
+import '../widgets/mascot_scene.dart';
+import '../widgets/nav_bar.dart';
+
+/// Draws any of the content screens from its spec: header art, title, the
+/// cards of that screen, «نَفّوس» with his line, the bottom bar and the button.
+class SpecScreen extends StatelessWidget {
+  const SpecScreen({super.key, required this.spec});
+
+  final ScreenSpec spec;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final c = app.content;
+    final navIndex = _navIndex(app.path, spec.code);
+
+    return Scaffold(
+      backgroundColor: NafasColors.hero0,
+      body: DesignCanvas(
+        child: Stack(
+          children: [
+            // page paper
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      _color(spec.pageTop, NafasColors.sf2),
+                      _color(spec.pageBottom, NafasColors.card2),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // the screen's own drawn header
+            if (spec.bgHeight > 0)
+              Positioned(
+                top: 0,
+                left: 0,
+                child: SizedBox(
+                  width: 1170,
+                  height: spec.bgHeight,
+                  child: SvgPicture.asset('assets/svg/screens/${spec.code}_bg.svg', fit: BoxFit.fill),
+                ),
+              ),
+
+            // theme + language buttons
+            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
+
+            // emergency seal
+            if (spec.seal != null)
+              Positioned(
+                left: 64,
+                top: 110,
+                child: _Seal(label: c.t(spec.seal!)),
+              ),
+
+            // back, on the screens that have one
+            if (spec.hasBack) Positioned(top: 132, right: 72, child: const NafasBackButton()),
+
+            // title
+            Positioned(
+              top: spec.titleTop,
+              left: 96,
+              right: 96,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (spec.title != null)
+                    GoldText(c.t(spec.title!),
+                        style: TextStyle(
+                            fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: spec.titleSize, height: 1.15)),
+                  if (spec.sub != null) ...[
+                    const SizedBox(height: 14),
+                    Text(c.t(spec.sub!),
+                        style: const TextStyle(
+                            fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
+                  ],
+                ],
+              ),
+            ),
+
+            // cards
+            Positioned(
+              top: spec.bodyTop,
+              left: 72,
+              right: 72,
+              child: Column(
+                children: [
+                  for (var i = 0; i < spec.cards.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 26),
+                      child: _card(context, spec.cards[i], i),
+                    ),
+                ],
+              ),
+            ),
+
+            // mascot + speech
+            if (spec.hasMascot && spec.bubble != null)
+              Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t(spec.bubble!))),
+
+            // main button
+            if (spec.cta != null)
+              Positioned(
+                left: 88,
+                right: 88,
+                bottom: spec.hasNav ? 236 : 96,
+                child: NafasButton(
+                  label: c.t(spec.cta!),
+                  onTap: () => _primary(context, spec.code),
+                ),
+              ),
+
+            // bottom bar
+            if (spec.hasNav)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: NafasNavBar(
+                  labels: [c.t('S04_26'), c.t('S04_27'), c.t('S04_28'), c.t('S04_29')],
+                  active: navIndex,
+                  onTap: (i) {
+                    final dest = kNavDestinations[app.path] ?? kNavDestinations['adult']!;
+                    if (dest[i] == spec.code) return;
+                    openScreen(context, dest[i]);
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Color _color(String? hex, Color fallback) {
+    if (hex == null) return fallback;
+    final v = int.tryParse(hex.replaceFirst('#', ''), radix: 16);
+    return v == null ? fallback : Color(0xFF000000 | v);
+  }
+
+  int _navIndex(String path, String code) {
+    final dest = kNavDestinations[path] ?? kNavDestinations['adult']!;
+    final i = dest.indexOf(code);
+    return i < 0 ? 0 : i;
+  }
+
+  Widget _homeBar() => Center(
+        child: Container(
+          width: 300,
+          height: 9,
+          decoration: BoxDecoration(color: NafasColors.hero.withValues(alpha: .3), borderRadius: BorderRadius.circular(5)),
+        ),
+      );
+
+  Widget _card(BuildContext context, CardSpec card, int index) {
+    final app = AppScope.of(context);
+    final c = app.content;
+    final tappable = kCardTargets[spec.code] != null;
+
+    final inner = switch (card.type) {
+      'icon' => _iconCard(card, c),
+      'med' => _medCard(card, c),
+      'pills' => _pillsCard(card, c),
+      'illustration' => _illustrationCard(card, c),
+      _ => _textCard(card, c),
+    };
+
+    return NafasCard(
+      onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
+      child: inner,
+    );
+  }
+
+  Widget _iconCard(CardSpec card, Content c) {
+    return Row(
+      children: [
+        Container(
+          width: 112,
+          height: 112,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment(-0.6, -0.8),
+              end: Alignment(0.6, 0.8),
+              colors: [NafasColors.hero3, NafasColors.hero],
+            ),
+            borderRadius: BorderRadius.circular(34),
+            border: Border.all(color: const Color(0x99E6C97F), width: 2),
+          ),
+          child: Center(
+            child: card.icon != null
+                ? SvgPicture.asset(card.icon!, width: 62, height: 62)
+                : Text(card.glyph != null ? c.t(card.glyph!) : '',
+                    style: const TextStyle(
+                        fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFFF3D99B))),
+          ),
+        ),
+        const SizedBox(width: 30),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (card.title != null)
+                Text(c.t(card.title!),
+                    style: const TextStyle(
+                        fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              if (card.body != null) ...[
+                const SizedBox(height: 10),
+                Text(c.t(card.body!),
+                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _medCard(CardSpec card, Content c) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (card.title != null)
+                Text(c.t(card.title!),
+                    style: const TextStyle(
+                        fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              if (card.body != null) ...[
+                const SizedBox(height: 8),
+                Text(c.t(card.body!),
+                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(width: 34),
+        Container(
+          width: 128,
+          height: 128,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const RadialGradient(
+              center: Alignment(-0.4, -0.56),
+              radius: 1.2,
+              colors: [NafasColors.hero3, NafasColors.hero],
+              stops: [0.0, 0.7],
+            ),
+            border: Border.all(color: NafasColors.gold2, width: 3),
+          ),
+          child: Center(child: SvgPicture.asset(card.icon!, width: 66, height: 66)),
+        ),
+      ],
+    );
+  }
+
+  Widget _pillsCard(CardSpec card, Content c) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (card.title != null)
+          Text(c.t(card.title!),
+              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        if (card.body != null) ...[
+          const SizedBox(height: 8),
+          Text(c.t(card.body!),
+              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+        ],
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            for (var i = 0; i < card.pills.length; i++)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+                decoration: BoxDecoration(
+                  gradient: i.isEven
+                      ? const LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero])
+                      : null,
+                  color: i.isEven ? null : const Color(0xFFFFFCF4),
+                  borderRadius: BorderRadius.circular(50),
+                  border: Border.all(color: i.isEven ? NafasColors.gold2 : const Color(0x80C8A24A), width: 1.5),
+                ),
+                child: Text(c.t(card.pills[i]),
+                    style: TextStyle(
+                        fontFamily: NafasFonts.body,
+                        fontSize: 36,
+                        fontWeight: FontWeight.w600,
+                        color: i.isEven ? const Color(0xFFFBF3DE) : NafasColors.ink)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _illustrationCard(CardSpec card, Content c) {
+    return Column(
+      children: [
+        SvgPicture.asset(card.icon!, width: 980),
+        if (card.pills.isNotEmpty)
+          Row(
+            children: [
+              for (final k in card.pills)
+                Expanded(
+                  child: Text(c.t(k),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: NafasColors.muted)),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _textCard(CardSpec card, Content c) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (card.title != null)
+          Text(c.t(card.title!),
+              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        if (card.body != null) ...[
+          const SizedBox(height: 10),
+          Text(c.t(card.body!),
+              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+        ],
+      ],
+    );
+  }
+
+  void _primary(BuildContext context, String code) {
+    final target = buttonTarget(code);
+    if (target == '__dial') return;
+    openScreen(context, target);
+  }
+}
+
+class _Seal extends StatelessWidget {
+  const _Seal({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 104,
+      height: 104,
+      decoration: BoxDecoration(
+        gradient: NafasGradients.seal,
+        shape: BoxShape.circle,
+        border: Border.all(color: const Color(0x8CE6C97F), width: 2),
+        boxShadow: const [BoxShadow(color: Color(0x8C5A1408), offset: Offset(0, 18), blurRadius: 34, spreadRadius: -10)],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SvgPicture.string(
+            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3v9" stroke="#FFF6E6" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="2.4" fill="#FFF6E6"/><path d="M4.5 6.5C3 8.3 2 10.6 2 13" stroke="#FFF6E6" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M19.5 6.5C21 8.3 22 10.6 22 13" stroke="#FFF6E6" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>',
+            width: 30,
+            height: 30,
+          ),
+          const SizedBox(height: 2),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+        ],
+      ),
+    );
+  }
+}
