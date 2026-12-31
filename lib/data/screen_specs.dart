@@ -396,7 +396,6 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     optionType: null, options: [],
     cards: [
       CardSpec(type: 'kv', title: 'A20_4', pills: ['A20_5', 'A20_6', 'A20_7', 'A20_8', 'A20_9', 'A20_10', 'A20_11', 'A20_12'], tone: '#B88720,#0B4C3D,#0B4C3D,#1E6A4B'),
-      CardSpec(type: 'text', glyph: null, title: 'A20_4', body: null, icon: null, pills: [], accent: null, tone: null, checked: false),
       CardSpec(type: 'illustration', glyph: null, title: null, body: null, icon: 'assets/svg/icons/A20_1.svg', pills: [], accent: null, tone: null, checked: false),
     ],
   ),
