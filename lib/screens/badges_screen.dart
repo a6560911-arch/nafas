@@ -34,7 +34,7 @@ class BadgesScreen extends StatelessWidget {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             Positioned(
               top: 0,
               left: 0,
@@ -53,10 +53,10 @@ class BadgesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C19_2'),
-                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C19_3'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -138,7 +138,7 @@ class BadgesScreen extends StatelessWidget {
         const SizedBox(height: 16),
         Text(c.t(badge[1]),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
       ],
     );
   }

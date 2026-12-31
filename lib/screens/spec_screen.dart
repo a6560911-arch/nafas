@@ -87,7 +87,7 @@ class SpecScreen extends StatelessWidget {
                   if (spec.sub != null) ...[
                     const SizedBox(height: 14),
                     Text(c.t(spec.sub!),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                   ],
                 ],
@@ -133,7 +133,7 @@ class SpecScreen extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(c.t('UI_NEXT'),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w600, color: Color(0xFFF7EEDC))),
                     ),
                   ),
@@ -232,14 +232,14 @@ class SpecScreen extends StatelessWidget {
             shape: BoxShape.circle,
             gradient: coral
                 ? const RadialGradient(center: Alignment(-0.36, -0.52), radius: 1.2, colors: [Color(0xFFFF8E6B), Color(0xFFD8452B)])
-                : const LinearGradient(begin: Alignment(-0.6, -0.8), end: Alignment(0.6, 0.8), colors: [Color(0xFF145F4B), NafasColors.hero]),
+                : LinearGradient(begin: Alignment(-0.6, -0.8), end: Alignment(0.6, 0.8), colors: [Color(0xFF145F4B), NafasColors.hero]),
             border: Border.all(color: NafasColors.gold2, width: 2),
           ),
           child: Center(
             child: card.icon != null
                 ? SvgPicture.asset(card.icon!, width: 46, height: 46)
                 : Text(card.glyph != null ? c.t(card.glyph!) : '',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
           ),
         ),
@@ -277,7 +277,7 @@ class SpecScreen extends StatelessWidget {
         const SizedBox(width: 24),
         Expanded(
           child: Text(card.title != null ? c.t(card.title!) : '',
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 46, fontWeight: FontWeight.w700, color: NafasColors.ink)),
         ),
       ],
@@ -291,7 +291,7 @@ class SpecScreen extends StatelessWidget {
           width: 112,
           height: 112,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment(-0.6, -0.8),
               end: Alignment(0.6, 0.8),
               colors: [NafasColors.hero3, NafasColors.hero],
@@ -303,7 +303,7 @@ class SpecScreen extends StatelessWidget {
             child: card.icon != null
                 ? SvgPicture.asset(card.icon!, width: 62, height: 62)
                 : Text(card.glyph != null ? c.t(card.glyph!) : '',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFFF3D99B))),
           ),
         ),
@@ -314,12 +314,12 @@ class SpecScreen extends StatelessWidget {
             children: [
               if (card.title != null)
                 Text(c.t(card.title!),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
               if (card.body != null) ...[
                 const SizedBox(height: 10),
                 Text(c.t(card.body!),
-                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+                    style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
               ],
             ],
           ),
@@ -337,23 +337,23 @@ class SpecScreen extends StatelessWidget {
             children: [
               if (card.title != null)
                 Text(c.t(card.title!),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: NafasColors.ink)),
               if (card.body != null) ...[
                 const SizedBox(height: 8),
                 Text(c.t(card.body!),
-                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+                    style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
               ],
             ],
           ),
         ),
-        const SizedBox(width: 34),
+        SizedBox(width: 34),
         Container(
           width: 128,
           height: 128,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const RadialGradient(
+            gradient: RadialGradient(
               center: Alignment(-0.4, -0.56),
               radius: 1.2,
               colors: [NafasColors.hero3, NafasColors.hero],
@@ -373,11 +373,11 @@ class SpecScreen extends StatelessWidget {
       children: [
         if (card.title != null)
           Text(c.t(card.title!),
-              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
         if (card.body != null) ...[
           const SizedBox(height: 8),
           Text(c.t(card.body!),
-              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
         ],
         const SizedBox(height: 18),
         Wrap(
@@ -389,7 +389,7 @@ class SpecScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
                 decoration: BoxDecoration(
                   gradient: i.isEven
-                      ? const LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero])
+                      ? LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero])
                       : null,
                   color: i.isEven ? null : const Color(0xFFFFFCF4),
                   borderRadius: BorderRadius.circular(50),
@@ -419,7 +419,7 @@ class SpecScreen extends StatelessWidget {
                 Expanded(
                   child: Text(c.t(k),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: NafasColors.muted)),
                 ),
             ],
@@ -434,11 +434,11 @@ class SpecScreen extends StatelessWidget {
       children: [
         if (card.title != null)
           Text(c.t(card.title!),
-              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
         if (card.body != null) ...[
           const SizedBox(height: 10),
           Text(c.t(card.body!),
-              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
         ],
       ],
     );
@@ -477,7 +477,7 @@ class _Seal extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(label,
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
         ],
       ),

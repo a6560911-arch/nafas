@@ -99,7 +99,7 @@ class _QuizScreenState extends State<QuizScreen> {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             if (spec.bgHeight > 0)
               Positioned(
                 top: 0,
@@ -125,7 +125,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                   child: Center(
                     child: Text(c.t(spec.seal!),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                   ),
                 ),
@@ -144,7 +144,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   if (spec.sub != null) ...[
                     const SizedBox(height: 14),
                     Text(c.t(spec.sub!),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                   ],
                 ],
@@ -167,7 +167,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         Expanded(
                           child: Text(_question,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 58, height: 1.5, fontWeight: FontWeight.w700, color: NafasColors.ink)),
                         ),
                         if (spec.cards.isNotEmpty && spec.cards.first.icon != null) ...[
@@ -177,7 +177,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             height: 128,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              gradient: const RadialGradient(
+                              gradient: RadialGradient(
                                 center: Alignment(-0.4, -0.56),
                                 radius: 1.2,
                                 colors: [NafasColors.hero3, NafasColors.hero],
@@ -201,7 +201,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     Padding(
                       padding: const EdgeInsets.only(top: 20),
                       child: Text(c.t('${spec.code}_${isTrueFalse ? '8' : '10'}'),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w700, color: Color(0xFF1E6A4B))),
                     ),
                 ],

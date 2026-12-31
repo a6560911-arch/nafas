@@ -103,7 +103,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
               bottom: 0,
               height: 404,
               child: Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -134,15 +134,15 @@ class _JourneyScreenState extends State<JourneyScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(c.t('C01_4'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 25, letterSpacing: 5, fontWeight: FontWeight.w600, color: NafasColors.gold3)),
                           const SizedBox(height: 2),
                           Text(c.t('${_stationContentPrefix(_shown.number)}_2'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30), height: 1.2)),
                           const SizedBox(height: 8),
                           Text(_stepsLabel(_shown.screens.length, app.isArabic),
-                              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: Color(0xFF5A6A62))),
+                              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: Color(0xFF5A6A62))),
                         ],
                       ),
                     ),
@@ -181,7 +181,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 child: Center(
                   child: Text(c.t('C01_3'),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                 ),
               ),
             ),

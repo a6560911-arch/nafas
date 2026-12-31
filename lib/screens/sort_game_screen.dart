@@ -35,7 +35,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             if (spec.bgHeight > 0)
               Positioned(
                 top: 0,
@@ -55,10 +55,10 @@ class _SortGameScreenState extends State<SortGameScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C08_2'),
-                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C08_3'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -83,7 +83,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
                           SvgPicture.asset('assets/svg/icons/C08_card.svg', width: 110, height: 110),
                           const SizedBox(height: 10),
                           Text(c.t('C08_5'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 70, fontWeight: FontWeight.w700, color: NafasColors.ink)),
                         ],
                       ),
@@ -172,7 +172,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
         child: Center(
           child: Text(label,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 42, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
         ),
       ),

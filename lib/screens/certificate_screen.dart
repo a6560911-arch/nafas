@@ -22,7 +22,7 @@ class CertificateScreen extends StatelessWidget {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             Positioned(
               top: 0,
               left: 0,
@@ -40,7 +40,7 @@ class CertificateScreen extends StatelessWidget {
               left: 96,
               right: 96,
               child: GoldText(c.t('C18_2'),
-                  style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                  style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
             ),
 
             // the certificate
@@ -74,12 +74,12 @@ class CertificateScreen extends StatelessWidget {
                     children: [
                       Text(c.t('C18_3'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 38, letterSpacing: 4, color: Color(0xFF8A7439))),
                       const SizedBox(height: 10),
                       Text(c.t('C18_4'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.display, fontSize: 130, height: 1.5, color: Color(0xFF0B4C3D))),
                       Container(
                         height: 1,
@@ -90,20 +90,20 @@ class CertificateScreen extends StatelessWidget {
                       ),
                       Text(c.t('C18_5'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 42, color: NafasColors.muted)),
+                          style: TextStyle(fontFamily: NafasFonts.body, fontSize: 42, color: NafasColors.muted)),
                       const SizedBox(height: 10),
                       Text(c.t('C18_6'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 90, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
                       const SizedBox(height: 20),
                       Text(c.t('C18_7'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 38, color: NafasColors.muted)),
+                          style: TextStyle(fontFamily: NafasFonts.body, fontSize: 38, color: NafasColors.muted)),
                       const SizedBox(height: 36),
                       Text(c.t('C18_8'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 70, color: NafasColors.gold, letterSpacing: 12)),
+                          style: TextStyle(fontFamily: NafasFonts.body, fontSize: 70, color: NafasColors.gold, letterSpacing: 12)),
                     ],
                   ),
                 ),

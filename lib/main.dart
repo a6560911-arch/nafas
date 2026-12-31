@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_state.dart';
+import 'theme/nafas_theme.dart';
 import 'navigation.dart';
 import 'screens/launch_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -26,10 +27,17 @@ class _NafasAppState extends State<NafasApp> {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(useMaterial3: true, scaffoldBackgroundColor: const Color(0xFF03150F)),
         builder: (context, child) {
-          // Arabic is right-to-left, English left-to-right, everywhere.
-          return Directionality(
-            textDirection: _state.isArabic ? TextDirection.rtl : TextDirection.ltr,
-            child: child ?? const SizedBox.shrink(),
+          // Arabic is right-to-left, English left-to-right, everywhere, and the
+          // paper turns dark when the night theme is on.
+          return ListenableBuilder(
+            listenable: _state,
+            builder: (context, _) {
+              NafasColors.dark = _state.isDark;
+              return Directionality(
+                textDirection: _state.isArabic ? TextDirection.rtl : TextDirection.ltr,
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
           );
         },
         home: Builder(builder: (context) {

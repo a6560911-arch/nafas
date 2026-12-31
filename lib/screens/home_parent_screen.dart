@@ -25,7 +25,7 @@ class HomeParentScreen extends StatelessWidget {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             Positioned(
               top: 0,
               left: 0,
@@ -57,7 +57,7 @@ class HomeParentScreen extends StatelessWidget {
                       SvgPicture.asset('assets/svg/home/s05_4.svg', width: 30, height: 30),
                       const SizedBox(height: 2),
                       Text(c.t('S05_1'),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                     ],
                   ),
@@ -74,10 +74,10 @@ class HomeParentScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('S05_2'),
-                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('S05_3'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -109,15 +109,15 @@ class HomeParentScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(c.t('S05_4'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 32, fontWeight: FontWeight.w600, color: Color(0xFFF3D99B))),
                           const SizedBox(height: 6),
                           Text(c.t('S05_5'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFFFCF7EC))),
                           const SizedBox(height: 10),
                           Text(c.t('S05_6'),
-                              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: Color(0xCCF7EEDC))),
+                              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: Color(0xCCF7EEDC))),
                           const SizedBox(height: 28),
                           Row(
                             children: [
@@ -131,7 +131,7 @@ class HomeParentScreen extends StatelessWidget {
                                 ),
                                 child: Center(
                                   child: Text(c.t('S05_7'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontFamily: NafasFonts.body, fontSize: 28, fontWeight: FontWeight.w600, color: NafasColors.onHero)),
                                 ),
                               ),
@@ -191,9 +191,9 @@ class HomeParentScreen extends StatelessWidget {
       child: GestureDetector(
         onTap: () => openScreen(context, target),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [NafasColors.sf, NafasColors.card2],
@@ -205,12 +205,12 @@ class HomeParentScreen extends StatelessWidget {
           child: Column(
             children: [
               Text(c.t(numberKey),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontFamily: NafasFonts.display, fontSize: 92, height: 1, color: Color(0xFF0B4C3D))),
               const SizedBox(height: 8),
               Text(c.t(labelKey),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: NafasColors.muted)),
+                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: NafasColors.muted)),
             ],
           ),
         ),
@@ -229,7 +229,7 @@ class HomeParentScreen extends StatelessWidget {
               width: 112,
               height: 112,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment(-0.6, -0.8),
                   end: Alignment(0.6, 0.8),
                   colors: [NafasColors.hero3, NafasColors.hero],
@@ -245,11 +245,11 @@ class HomeParentScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(c.t(titleKey),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 40, fontWeight: FontWeight.w700, color: NafasColors.inkBody)),
                   const SizedBox(height: 10),
                   Text(c.t(bodyKey),
-                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
                 ],
               ),
             ),

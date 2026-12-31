@@ -41,12 +41,12 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   GoldText(
                     c.t('S01_0'),
-                    style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 150, height: 1.1),
+                    style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 150, height: 1.1),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     c.t('S01_1'),
-                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, color: Color(0xB8F7EEDC), letterSpacing: 6),
+                    style: TextStyle(fontFamily: NafasFonts.body, fontSize: 34, color: Color(0xB8F7EEDC), letterSpacing: 6),
                   ),
                 ],
               ),
@@ -67,7 +67,7 @@ class WelcomeScreen extends StatelessWidget {
                 ]),
                 textAlign: TextAlign.center,
                 textDirection: app.isArabic ? TextDirection.rtl : TextDirection.ltr,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: NafasFonts.body,
                   fontSize: 42,
                   height: 1.65,
@@ -131,7 +131,7 @@ class WelcomeScreen extends StatelessWidget {
       children: [
         SvgPicture.string(icon),
         const SizedBox(height: 10),
-        Text(label, style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 24, color: Color(0xD1F7EEDC))),
+        Text(label, style: TextStyle(fontFamily: NafasFonts.body, fontSize: 24, color: Color(0xD1F7EEDC))),
       ],
     );
   }

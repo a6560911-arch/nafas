@@ -23,7 +23,7 @@ class MeetScreen extends StatelessWidget {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             Positioned(
               top: 0,
               left: 0,
@@ -64,10 +64,10 @@ class MeetScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GoldText(c.t(titleKey),
-              style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+              style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
           const SizedBox(height: 14),
           Text(c.t(subKey),
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
         ],
       ),
@@ -88,7 +88,7 @@ class BreatheScreen extends StatelessWidget {
       body: DesignCanvas(
         child: Stack(
           children: [
-            Positioned.fill(child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop))),
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop))),
             Positioned(
               top: 0,
               left: 0,
@@ -107,10 +107,10 @@ class BreatheScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C20_2'),
-                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C20_3'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -146,7 +146,7 @@ class BreatheScreen extends StatelessWidget {
       height: 76,
       padding: const EdgeInsets.symmetric(horizontal: 34),
       decoration: BoxDecoration(
-        gradient: filled ? const LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero]) : null,
+        gradient: filled ? LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero]) : null,
         color: filled ? null : const Color(0xFFFFFCF4),
         borderRadius: BorderRadius.circular(38),
         border: Border.all(color: filled ? NafasColors.gold2 : const Color(0x80C8A24A), width: 1.5),
