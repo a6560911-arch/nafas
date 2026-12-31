@@ -875,4 +875,136 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     cards: [
     ],
   ),
+  'A01a': ScreenSpec(
+    code: 'A01a', title: 'A01a_2', sub: 'A01a_3', cta: 'A01a_8', bubble: null,
+    time: 'A01a_0', seal: 'A01a_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A01a_4', body: 'A01a_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A01a_6', body: 'A01a_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A01b': ScreenSpec(
+    code: 'A01b', title: 'A01b_2', sub: 'A01b_3', cta: 'A01b_8', bubble: null,
+    time: 'A01b_0', seal: 'A01b_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A01b_4', body: 'A01b_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A01b_6', body: 'A01b_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A01c': ScreenSpec(
+    code: 'A01c', title: 'A01c_2', sub: 'A01c_3', cta: 'A01c_8', bubble: null,
+    time: 'A01c_0', seal: 'A01c_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A01c_4', body: 'A01c_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A01c_6', body: 'A01c_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A04a': ScreenSpec(
+    code: 'A04a', title: 'A04a_2', sub: 'A04a_3', cta: 'A04a_8', bubble: null,
+    time: 'A04a_0', seal: 'A04a_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A04a_4', body: 'A04a_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A04a_6', body: 'A04a_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A04b': ScreenSpec(
+    code: 'A04b', title: 'A04b_2', sub: 'A04b_3', cta: 'A04b_8', bubble: null,
+    time: 'A04b_0', seal: 'A04b_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A04b_4', body: 'A04b_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A04b_6', body: 'A04b_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A04c': ScreenSpec(
+    code: 'A04c', title: 'A04c_2', sub: 'A04c_3', cta: 'A04c_8', bubble: null,
+    time: 'A04c_0', seal: 'A04c_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A04c_4', body: 'A04c_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A04c_6', body: 'A04c_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A07a': ScreenSpec(
+    code: 'A07a', title: 'A07a_2', sub: 'A07a_3', cta: 'A07a_8', bubble: null,
+    time: 'A07a_0', seal: 'A07a_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A07a_4', body: 'A07a_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A07a_6', body: 'A07a_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A07b': ScreenSpec(
+    code: 'A07b', title: 'A07b_2', sub: 'A07b_3', cta: 'A07b_8', bubble: null,
+    time: 'A07b_0', seal: 'A07b_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A07b_4', body: 'A07b_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A07b_6', body: 'A07b_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A07c': ScreenSpec(
+    code: 'A07c', title: 'A07c_2', sub: 'A07c_3', cta: 'A07c_8', bubble: null,
+    time: 'A07c_0', seal: 'A07c_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A07c_4', body: 'A07c_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A07c_6', body: 'A07c_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A07d': ScreenSpec(
+    code: 'A07d', title: 'A07d_2', sub: 'A07d_3', cta: 'A07d_8', bubble: null,
+    time: 'A07d_0', seal: 'A07d_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A07d_4', body: 'A07d_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A07d_6', body: 'A07d_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A09a': ScreenSpec(
+    code: 'A09a', title: 'A09a_2', sub: 'A09a_3', cta: 'A09a_8', bubble: null,
+    time: 'A09a_0', seal: 'A09a_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A09a_4', body: 'A09a_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A09a_6', body: 'A09a_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
+  'A09b': ScreenSpec(
+    code: 'A09b', title: 'A09b_2', sub: 'A09b_3', cta: 'A09b_8', bubble: null,
+    time: 'A09b_0', seal: 'A09b_1', hasNav: false, hasBack: false, hasMascot: false,
+    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bgHeight: 500.0, pageTop: null, pageBottom: null,
+    optionType: null, options: [],
+    cards: [
+      CardSpec(type: 'text', glyph: null, title: 'A09b_4', body: 'A09b_5', icon: null, pills: [], accent: null, tone: null, checked: false),
+      CardSpec(type: 'text', glyph: null, title: 'A09b_6', body: 'A09b_7', icon: null, pills: [], accent: null, tone: null, checked: false),
+    ],
+  ),
 };
