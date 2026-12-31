@@ -1677,20 +1677,22 @@ class _TriggerTile extends StatefulWidget {
 }
 
 class _TriggerTileState extends State<_TriggerTile> {
-  bool _on = false;
+  String get _key => widget.card.pills.isNotEmpty ? widget.card.pills.first : '';
 
   @override
   Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final on = app.triggers.contains(_key);
     return GestureDetector(
-      onTap: () => setState(() => _on = !_on),
+      onTap: () => app.toggleTrigger(_key),
       child: AnimatedScale(
         duration: const Duration(milliseconds: 150),
-        scale: _on ? 1.03 : 1,
+        scale: on ? 1.03 : 1,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(40),
-            border: Border.all(color: _on ? const Color(0xFFE6C97F) : Colors.transparent, width: 5),
+            border: Border.all(color: on ? const Color(0xFFE6C97F) : Colors.transparent, width: 5),
           ),
           child: widget.child,
         ),

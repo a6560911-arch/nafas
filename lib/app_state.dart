@@ -53,6 +53,17 @@ class AppState extends ChangeNotifier {
     if (_stations.add(code)) notifyListeners();
   }
 
+  /// The sounds a child picked on C07 («المحفزات»); the sorting game on C08
+  /// runs through exactly those, the way the live app does.
+  final List<String> _triggers = [];
+
+  List<String> get triggers => List.unmodifiable(_triggers);
+
+  void toggleTrigger(String key) {
+    if (!_triggers.remove(key)) _triggers.add(key);
+    notifyListeners();
+  }
+
   void setPath(String v) {
     _path = v;
     notifyListeners();
