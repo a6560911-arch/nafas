@@ -1275,10 +1275,10 @@ class SpecScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(c.t('S10_13'),
-                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: ink)),
                   const SizedBox(height: 8),
                   Text(c.t('S10_14'),
-                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 38, height: 1.5, fontWeight: FontWeight.w400, color: Color(0xB30B4C3D))),
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 38, height: 1.5, fontWeight: FontWeight.w400, color: ink.withValues(alpha: .7))),
                 ],
               ),
             ),
@@ -1292,7 +1292,7 @@ class SpecScreen extends StatelessWidget {
           children: [
             Expanded(
               child: Text(c.t('S10_15'),
-                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+                  style: TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: ink)),
             ),
             Container(
               width: 130,
