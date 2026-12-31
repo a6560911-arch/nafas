@@ -313,7 +313,7 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     ],
   ),
   'A14': ScreenSpec(
-    code: 'A14', title: 'A14_2', sub: 'A14_3', cta: 'A14_10', bubble: 'A14_11',
+    code: 'A14', title: 'A14_2', sub: 'A14_3', cta: null, bubble: 'A14_11',
     time: 'A14_0', seal: 'A14_1', hasNav: false, hasBack: false, hasMascot: true,
     bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
     bgHeight: 500.0, pageTop: null, pageBottom: null,
@@ -600,9 +600,9 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     ],
   ),
   'P17': ScreenSpec(
-    code: 'P17', title: 'P17_2', sub: 'P17_3', cta: null, bubble: 'P17_6',
+    code: 'P17', title: 'P17_2', sub: 'P17_3', cta: 'UI_NEXT', bubble: 'P17_6',
     time: 'P17_0', seal: 'P17_1', hasNav: false, hasBack: false, hasMascot: true,
-    bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
+    bodyTop: 1215.0, titleTop: 210.0, titleSize: 92.0,
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [

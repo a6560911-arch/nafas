@@ -35,6 +35,7 @@ const Map<String, PanelSpec> kPanels = {
   'A10': PanelSpec(top: 1522, height: 1010, bg: 'assets/svg/panels/A10_bg.svg', mascot: [70, 460, 470, 560], bubbles: [PanelBubble('A10_16', 570, 72, 490, 38)]),
   'A12': PanelSpec(top: 1755, height: 777, bg: 'assets/svg/panels/A12_bg.svg', mascot: [70, 227, 470, 560], bubbles: [PanelBubble('A12_12', 570, 72, 257, 38)]),
   'A13': PanelSpec(top: 1466, height: 870, bg: 'assets/svg/panels/A13_bg.svg', mascot: [70, 240, 470, 560], bubbles: [PanelBubble('A13_14', 570, 72, 270, 38)]),
+  'A14': PanelSpec(top: 1466, height: 1066, bg: 'assets/svg/panels/A14_bg.svg', mascot: [70, -503, 470, 560], bubbles: [PanelBubble('A14_11', 570, 72, -473, 38)]),
   'A15': PanelSpec(top: 1738, height: 794, bg: 'assets/svg/panels/A15_bg.svg', mascot: [70, 244, 470, 560], bubbles: [PanelBubble('A15_15', 570, 72, 274, 38)]),
   'A16': PanelSpec(top: 1528, height: 1004, bg: 'assets/svg/panels/A16_bg.svg', mascot: [70, 140, 449, 534], bubbles: [PanelBubble('A16_9', 549, 72, 170, 38)]),
   'A17': PanelSpec(top: 1466, height: 1066, bg: 'assets/svg/panels/A17_bg.svg', mascot: [70, 516, 470, 560], bubbles: [PanelBubble('A17_10', 570, 72, 546, 38)]),

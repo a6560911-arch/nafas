@@ -32,6 +32,9 @@ const _goldCta = {
   'P12', 'P13', 'P14', 'P15', 'P20', 'P22', 'S03', 'S09', 'S10', 'S12',
 };
 
+/// screens whose Continue pill sits up on the night panel, above «نَفّوس»
+const _panelCta = {'C09', 'P17'};
+
 /// The gold rule with its diamond, drawn under the title.
 class _OrnamentRule extends StatelessWidget {
   const _OrnamentRule();
@@ -199,6 +202,7 @@ class SpecScreen extends StatelessWidget {
                       )
                   else
                     for (var i = 0; i < spec.cards.length; i++)
+                      if (_showCard(spec.cards[i], c) && !(spec.code == 'P17' && spec.cards[i].type == 'illustration'))
                       Padding(
                         padding: const EdgeInsets.only(bottom: 26),
                         child: _card(context, spec.cards[i], i),
@@ -275,9 +279,10 @@ class SpecScreen extends StatelessWidget {
               Positioned(
                 left: 88,
                 right: 88,
-                bottom: spec.hasNav ? 236 : 96,
+                bottom: _panelCta.contains(spec.code) ? 520 : (spec.hasNav ? 236 : 96),
                 child: NafasButton(
                   label: c.t(spec.cta!),
+                  height: _panelCta.contains(spec.code) ? 92 : 128,
                   // detail sheets close with a gold button, the two emergency
                   // screens with a coral one, everything else green
                   tone: _coralCta.contains(spec.code)
@@ -349,7 +354,7 @@ class SpecScreen extends StatelessWidget {
     final c = app.content;
     final tappable = kCardTargets[spec.code] != null;
 
-    final inner = switch (card.type) {
+    Widget inner = switch (card.type) {
       'num' => _numCard(card, c),
       'check' => _checkCard(card, c),
       'icon' => _iconCard(card, c),
@@ -364,8 +369,11 @@ class SpecScreen extends StatelessWidget {
       'svg' => _svgCard(card, c),
       'result' => _resultCard(card, c),
       'illustration' => _illustrationCard(card, c),
+      'gold' => _goldCard(card, c),
       _ => _textCard(card, c),
     };
+
+
 
     // the tinted and rail cards are their own surface, with no paper card
     // around them
@@ -377,9 +385,6 @@ class SpecScreen extends StatelessWidget {
     }
 
     return Container(
-      decoration: card.accent != null
-          ? BoxDecoration(border: Border(right: BorderSide(color: _color(card.accent, NafasColors.gold), width: 18)))
-          : null,
       child: NafasCard(
         onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
         child: inner,
@@ -924,6 +929,33 @@ class SpecScreen extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+
+  /// The live app leaves out any row whose copy is empty in this language.
+  bool _showCard(CardSpec card, Content c) {
+    if (card.type == 'svg' || card.type == 'illustration') return true;
+    final t = card.title == null ? '' : c.t(card.title!);
+    final b = card.body == null ? '' : c.t(card.body!);
+    final hasText = (t + b).trim().isNotEmpty;
+    if (card.type == 'med') return hasText;
+    if (card.icon != null || card.pills.isNotEmpty) return true;
+    return hasText;
+  }
+
+  /// The gold gradient row the live app uses to close a list (C09).
+  Widget _goldCard(CardSpec card, Content c) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 46),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF3DCA6), Color(0xFFC29B45)]),
+        borderRadius: BorderRadius.circular(44),
+        boxShadow: const [BoxShadow(color: Color(0x33000000), offset: Offset(0, 18), blurRadius: 34, spreadRadius: -16)],
+      ),
+      child: Text(c.t(card.title ?? ''),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30))),
     );
   }
 

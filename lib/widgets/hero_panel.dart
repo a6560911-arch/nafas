@@ -25,7 +25,7 @@ class HeroPanel extends StatelessWidget {
       right: 0,
       bottom: 0,
       child: Stack(
-        clipBehavior: Clip.hardEdge,
+        clipBehavior: Clip.none,
         children: [
           Positioned.fill(child: SvgPicture.asset(spec.bg, fit: BoxFit.fill)),
           if (m != null)
@@ -37,6 +37,7 @@ class HeroPanel extends StatelessWidget {
               child: SvgPicture.asset('assets/svg/panels/${code}_pm.svg', fit: BoxFit.contain),
             ),
           for (final b in spec.bubbles)
+            if (c.t(b.key).trim().isNotEmpty)
             Positioned(
               left: b.left,
               right: b.right,
