@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_state.dart';
@@ -1366,8 +1367,28 @@ class SpecScreen extends StatelessWidget {
 
   void _primary(BuildContext context, String code) {
     final target = buttonTarget(code);
-    if (target == '__dial') return;
+    if (target == '__dial') {
+      _callEmergency(context);
+      return;
+    }
     openScreen(context, target);
+  }
+
+  /// «دوس ١٢٣ دلوقتي» hands 123 to the phone's dialer, the way the live app
+  /// does; on the web there is no dialer, so the number is shown instead.
+  Future<void> _callEmergency(BuildContext context) async {
+    final uri = Uri.parse('tel:123');
+    var opened = false;
+    try {
+      opened = await launchUrl(uri);
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('123'), duration: Duration(seconds: 4)),
+      );
+    }
   }
 }
 
