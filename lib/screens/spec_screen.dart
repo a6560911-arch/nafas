@@ -35,6 +35,9 @@ const _goldCta = {
 /// screens whose Continue pill sits up on the night panel, above «نَفّوس»
 const _panelCta = {'C09', 'P17'};
 
+/// screens whose gold button sits low, just above the night panel
+const _lowCta = {'S03', 'S10'};
+
 /// The gold rule with its diamond, drawn under the title.
 class _OrnamentRule extends StatelessWidget {
   const _OrnamentRule();
@@ -205,6 +208,8 @@ class SpecScreen extends StatelessWidget {
                       ..._s10Cards(c)
                     else if (spec.code == 'S09')
                       ..._s09Cards(c)
+                    else if (spec.code == 'S03')
+                      ..._s03Cards(c)
                     else
                     for (var i = 0; i < spec.cards.length; i++)
                       if (_showCard(spec.cards[i], c) && !(spec.code == 'P17' && spec.cards[i].type == 'illustration'))
@@ -284,7 +289,7 @@ class SpecScreen extends StatelessWidget {
               Positioned(
                 left: 88,
                 right: 88,
-                bottom: spec.code == 'S10' ? 150 : (_panelCta.contains(spec.code) ? 520 : (spec.hasNav ? 236 : 96)),
+                bottom: _lowCta.contains(spec.code) ? 150 : (_panelCta.contains(spec.code) ? 520 : (spec.hasNav ? 236 : 96)),
                 child: NafasButton(
                   label: c.t(spec.cta!),
                   height: _panelCta.contains(spec.code) ? 92 : 128,
@@ -935,6 +940,98 @@ class SpecScreen extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  /// S03 — the setup form: name field, age chips, reminder switch.
+  List<Widget> _s03Cards(Content c) {
+    const chips = ['S03_7', 'S03_8', 'S03_9', 'S03_10'];
+    return [
+      Text(c.t('S03_4'),
+          textAlign: TextAlign.end,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+      const SizedBox(height: 18),
+      NafasCard(
+        padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(c.t('S03_5'),
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+            ),
+            Container(width: 4, height: 58, color: const Color(0xFFC8A24A)),
+          ],
+        ),
+      ),
+      const SizedBox(height: 26),
+      Text(c.t('S03_6'),
+          textAlign: TextAlign.end,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+      const SizedBox(height: 18),
+      Wrap(
+        spacing: 18,
+        runSpacing: 18,
+        children: [
+          for (var i = 0; i < chips.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+              decoration: BoxDecoration(
+                color: i == 1 ? null : const Color(0xFFFFFCF4),
+                gradient: i == 1
+                    ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)])
+                    : null,
+                border: Border.all(color: i == 1 ? const Color(0xFFE6C97F) : const Color(0x80C8A24A), width: 1.5),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: Text(c.t(chips[i]),
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w600,
+                      color: i == 1 ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+            ),
+        ],
+      ),
+      const SizedBox(height: 26),
+      Text(c.t('S03_11'),
+          textAlign: TextAlign.end,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+      const SizedBox(height: 18),
+      NafasCard(
+        padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 40),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(c.t('S03_12'),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+                  const SizedBox(height: 6),
+                  Text(c.t('S03_13'),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 32, fontWeight: FontWeight.w400, color: Color(0xB30B4C3D))),
+                ],
+              ),
+            ),
+            Container(
+              width: 130,
+              height: 74,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)]),
+                border: Border.all(color: const Color(0xFFE6C97F), width: 2),
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Container(width: 58, height: 58, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFBEBBF))),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
   }
 
   /// S09 — the symptom log: last seven days, symptom chips, severity bars.
