@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(
       AppScope(
         state: state,
-        child: MaterialApp(home: WelcomeScreen()),
+        child: const MaterialApp(home: WelcomeScreen()),
       ),
     );
     await tester.pump(const Duration(milliseconds: 300));
