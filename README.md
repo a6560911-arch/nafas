@@ -39,6 +39,7 @@ test/widget_test.dart       اختبار بسيط إن التطبيق بيفتح
 ```
 flutter pub get
 flutter run -d chrome          # أو flutter run -d <اسم الجهاز>
+flutter test                   # اختبارات سريعة
 flutter build apk --release
 flutter build web --release
 ```
@@ -67,10 +68,11 @@ Screens are drawn on the 1170 × 2532 canvas they were designed on and scaled to
 ```
 flutter pub get
 flutter run -d chrome
+flutter test
 flutter build apk --release
 ```
 
-`flutter analyze` is clean.
+`flutter analyze` is clean and `flutter test` passes.
 
 ### legacy_web
 `legacy_web/` holds the earlier HTML/CSS/JS build of the same app, kept for reference only.
