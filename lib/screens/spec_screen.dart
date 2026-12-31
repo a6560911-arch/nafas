@@ -185,11 +185,11 @@ class SpecScreen extends StatelessWidget {
 
             // the app's own Continue button on screens that have no button of
             // their own and no forward card
-            if (spec.cta == null && !spec.hasNav && kCardTargets[spec.code] == null && nextScreen(spec.code) != null)
+            if (spec.cta == null && kCardTargets[spec.code] == null && nextScreen(spec.code) != null)
               Positioned(
                 left: 72,
                 right: 72,
-                bottom: 520,
+                bottom: spec.code == 'S08' ? 260 : 520,
                 height: 132,
                 child: GestureDetector(
                   onTap: () => openScreen(context, nextScreen(spec.code)!),
@@ -294,12 +294,14 @@ class SpecScreen extends StatelessWidget {
       'med' => _medCard(card, c),
       'pills' => _pillsCard(card, c),
       'tinted' => _tintedCard(card, c),
+      'rail' => _railCard(card, c),
       'illustration' => _illustrationCard(card, c),
       _ => _textCard(card, c),
     };
 
-    // the tinted cards are their own surface, with no paper card around them
-    if (card.type == 'tinted') {
+    // the tinted and rail cards are their own surface, with no paper card
+    // around them
+    if (card.type == 'tinted' || card.type == 'rail') {
       return GestureDetector(
         onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
         child: inner,
@@ -552,6 +554,65 @@ class SpecScreen extends StatelessWidget {
   }
 
   /// A full-colour treatment card: eyebrow, big title and the line under it.
+  /// The traffic-light rows on the parent's guide screen: a coloured rail with
+  /// its letter on one side and the text on the other.
+  Widget _railCard(CardSpec card, Content c) {
+    Color hex(String? v, Color fallback) {
+      if (v == null) return fallback;
+      return Color(int.parse(v.replaceFirst('#', '0xFF')));
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(44),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFCF4),
+          border: Border.all(color: const Color(0x80C8A24A), width: 1.5),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              width: 170,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [hex(card.bgFrom, const Color(0xFF3E9B6E)), hex(card.bgTo, const Color(0xFF1E6A4B))],
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 28),
+                child: Text(c.t(card.glyph!),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 70, fontWeight: FontWeight.w700, color: Colors.white)),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(44, 38, 44, 38),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(c.t(card.title!),
+                        style: TextStyle(
+                            fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: hex(card.accent, const Color(0xFF0B4C3D)))),
+                    const SizedBox(height: 8),
+                    Text(c.t(card.body!),
+                        style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, height: 1.6, color: Color(0xFF4C5B53))),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        ),
+      ),
+    );
+  }
+
   Widget _tintedCard(CardSpec card, Content c) {
     Color hex(String? v, Color fallback) {
       if (v == null) return fallback;

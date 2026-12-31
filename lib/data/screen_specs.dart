@@ -88,6 +88,13 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'rail', glyph: 'S08_4', title: 'S08_5', body: 'S08_6',
+          bgFrom: '#3E9B6E', bgTo: '#1E6A4B', accent: '#0B4C3D'),
+      CardSpec(type: 'rail', glyph: 'S08_7', title: 'S08_8', body: 'S08_9',
+          bgFrom: '#E3B54A', bgTo: '#B88720', accent: '#0B4C3D'),
+      CardSpec(type: 'rail', glyph: 'S08_10', title: 'S08_11', body: 'S08_12',
+          bgFrom: '#FF7A57', bgTo: '#C93E22', accent: '#0B4C3D'),
+      CardSpec(type: 'text', body: 'S08_13'),
     ],
   ),
   'S09': ScreenSpec(
