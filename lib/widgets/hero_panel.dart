@@ -8,9 +8,12 @@ import '../theme/nafas_theme.dart';
 /// The dark green panel that closes most screens: night sky, «نَفّوس» standing
 /// on it, and his speech bubble. Geometry comes from the running app.
 class HeroPanel extends StatelessWidget {
-  const HeroPanel({super.key, required this.code});
+  const HeroPanel({super.key, required this.code, this.bubbleOpacity = 1});
 
   final String code;
+
+  /// The quiz screens keep «نَفّوس»'s line hidden until the answer is right.
+  final double bubbleOpacity;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +45,9 @@ class HeroPanel extends StatelessWidget {
               left: b.left,
               right: b.right,
               top: b.top,
-              child: Container(
+              child: Opacity(
+                opacity: bubbleOpacity,
+                child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 30),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
@@ -67,6 +72,7 @@ class HeroPanel extends StatelessWidget {
                         fontSize: b.fontSize,
                         height: 1.55,
                         color: const Color(0xFF0B4C3D))),
+                ),
               ),
             ),
         ],

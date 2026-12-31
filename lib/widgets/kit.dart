@@ -304,10 +304,15 @@ class NafasBackButton extends StatelessWidget {
           boxShadow: const [BoxShadow(color: Color(0x80000000), offset: Offset(0, 10), blurRadius: 24, spreadRadius: -8)],
         ),
         child: Center(
-          child: SvgPicture.string(
-            '<svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="${onDark ? '#F7EEDC' : '#0B4C3D'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-            width: 40,
-            height: 40,
+          // Arabic reads right to left, so the arrow points that way; the
+          // English side of the app mirrors it, as the live app does.
+          child: Transform.scale(
+            scaleX: Directionality.of(context) == TextDirection.ltr ? -1 : 1,
+            child: SvgPicture.string(
+              '<svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="${onDark ? '#F7EEDC' : '#0B4C3D'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+              width: 40,
+              height: 40,
+            ),
           ),
         ),
       ),

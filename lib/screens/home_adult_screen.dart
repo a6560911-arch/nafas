@@ -5,7 +5,6 @@ import '../app_state.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/kit.dart';
 import '../widgets/nav_bar.dart';
 
@@ -60,7 +59,6 @@ class HomeAdultScreen extends StatelessWidget {
             ),
 
             // status bar and the theme/language buttons
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
 
             // brand
             Positioned(

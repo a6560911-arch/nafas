@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../app_state.dart';
 import '../theme/nafas_theme.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
@@ -32,7 +31,6 @@ class CertificateScreen extends StatelessWidget {
                 child: SvgPicture.asset('assets/svg/screens/C18_bg.svg', fit: BoxFit.fill),
               ),
             ),
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
 
             // title
             Positioned(

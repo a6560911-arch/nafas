@@ -5,7 +5,6 @@ import '../app_state.dart';
 import '../data/screen_specs.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
@@ -46,7 +45,6 @@ class _SortGameScreenState extends State<SortGameScreen> {
                   child: SvgPicture.asset('assets/svg/screens/C08_bg.svg', fit: BoxFit.fill),
                 ),
               ),
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
             Positioned(
               top: 210,
               left: 96,

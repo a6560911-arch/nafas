@@ -8,6 +8,7 @@ class AppState extends ChangeNotifier {
   bool _dark = false;
   String _path = 'adult'; // adult | parent | child
   String _name = '';
+  bool _bigText = false;
 
   AppLang get lang => _lang;
   bool get isDark => _dark;
@@ -15,6 +16,15 @@ class AppState extends ChangeNotifier {
   bool get isArabic => _lang == AppLang.ar;
   String get path => _path;
   String get name => _name;
+  bool get bigText => _bigText;
+
+  /// The live app's «حجم الخط» setting zooms screen text by 1.12.
+  double get textScale => _bigText ? 1.12 : 1.0;
+
+  void setBigText(bool v) {
+    _bigText = v;
+    notifyListeners();
+  }
 
   void setLang(AppLang v) {
     if (_lang == v) return;

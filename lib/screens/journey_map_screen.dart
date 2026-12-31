@@ -4,7 +4,6 @@ import '../app_state.dart';
 import '../content.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
 
@@ -209,7 +208,6 @@ class JourneyMapScreen extends StatelessWidget {
             ),
 
             const Positioned(top: 34, right: 72, child: NafasBackButton()),
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
           ],
         ),
       ),

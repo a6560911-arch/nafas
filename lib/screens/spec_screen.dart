@@ -7,9 +7,9 @@ import '../data/screen_spec.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
+import '../widgets/settings_panel.dart';
 import '../widgets/nav_bar.dart';
 import 'journey_map_screen.dart';
 
@@ -128,8 +128,6 @@ class SpecScreen extends StatelessWidget {
                 ),
               ),
 
-            // theme + language buttons
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
 
             // emergency seal
             if (spec.seal != null)
@@ -359,6 +357,15 @@ class SpecScreen extends StatelessWidget {
         ),
       );
 
+  /// «اللغة والخط» in «حسابي» opens the language, text-size and theme panel.
+  void _cardTap(BuildContext context, int index) {
+    if (spec.code == 'S11' && index == 2) {
+      showSettingsPanel(context);
+      return;
+    }
+    openScreen(context, cardTarget(spec.code, index));
+  }
+
   Widget _card(BuildContext context, CardSpec card, int index) {
     final app = AppScope.of(context);
     final c = app.content;
@@ -372,7 +379,7 @@ class SpecScreen extends StatelessWidget {
       'pills' => _pillsCard(card, c),
       'tinted' => _tintedCard(card, c),
       'rail' => _railCard(card, c),
-      'link' => _linkCard(card, c),
+      'link' => _linkCard(context, card, c),
       'scale' => _scaleCard(card, c),
       'kv' => _kvCard(card, c),
       'qrow' => _qrowCard(card, c),
@@ -389,14 +396,14 @@ class SpecScreen extends StatelessWidget {
     // around them
     if (card.type == 'tinted' || card.type == 'rail') {
       return GestureDetector(
-        onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
+        onTap: tappable ? () => _cardTap(context, index) : null,
         child: inner,
       );
     }
 
     return Container(
       child: NafasCard(
-        onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
+        onTap: tappable ? () => _cardTap(context, index) : null,
         child: inner,
       ),
     );
@@ -638,7 +645,11 @@ class SpecScreen extends StatelessWidget {
 
   /// A full-colour treatment card: eyebrow, big title and the line under it.
   /// A settings row: the title and its line, with a gold chevron at the end.
-  Widget _linkCard(CardSpec card, Content c) {
+  Widget _linkCard(BuildContext context, CardSpec card, Content c) {
+    final app = AppScope.of(context);
+    // «حسابي»'s reminder row reads out the reminder that is set; nothing is
+    // set yet, so the live app shows its own line instead of the 8:00 default.
+    final bodyText = card.body == 'S11_6' ? (app.isArabic ? 'لسه مش متظبّط' : 'Not set yet') : c.t(card.body!);
     return Row(
       children: [
         Expanded(
@@ -648,13 +659,19 @@ class SpecScreen extends StatelessWidget {
               Text(c.t(card.title!),
                   style: TextStyle(fontFamily: NafasFonts.body, fontSize: 50, height: 1.2, fontWeight: FontWeight.w700, color: NafasColors.ink)),
               const SizedBox(height: 6),
-              Text(c.t(card.body!),
+              Text(bodyText,
                   style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
             ],
           ),
         ),
         const SizedBox(width: 18),
-        const Icon(Icons.chevron_left, size: 44, color: Color(0xFFC8A24A)),
+        // a plain chevron, not a mirrored icon: the live app points it the
+        // same way in both languages
+        SvgPicture.string(
+          '<svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#C8A24A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+          width: 44,
+          height: 44,
+        ),
       ],
     );
   }

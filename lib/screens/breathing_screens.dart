@@ -5,7 +5,6 @@ import '../app_state.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/breathing_orb.dart';
-import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
@@ -33,7 +32,6 @@ class MeetScreen extends StatelessWidget {
                 child: SvgPicture.asset('assets/svg/screens/C02_bg.svg', fit: BoxFit.fill),
               ),
             ),
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
             _header(context, 'C02_2', 'C02_3'),
             Positioned(
               top: 630,
@@ -98,7 +96,6 @@ class BreatheScreen extends StatelessWidget {
                 child: SvgPicture.asset('assets/svg/screens/C20_bg.svg', fit: BoxFit.fill),
               ),
             ),
-            const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
             Positioned(
               top: 210,
               left: 96,

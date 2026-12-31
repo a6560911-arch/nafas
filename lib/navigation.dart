@@ -37,6 +37,7 @@ const Map<String, List<String?>> kCardTargets = {
   'A04': ['A04a', 'A04b', 'A04c'],
   'A07': ['A07a', 'A07b', 'A07c', 'A07d'],
   'A09': [null, 'A09a', 'A09b'],
+  'S11': ['S03', 'S10', 'S03', 'S12', 'S12', 'S12'],
 };
 
 /// The main button of a screen, when it is not simply "the next screen".
