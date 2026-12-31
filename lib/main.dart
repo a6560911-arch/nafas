@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_state.dart';
 import 'navigation.dart';
+import 'screens/launch_screen.dart';
 import 'screens/welcome_screen.dart';
 
 void main() => runApp(const NafasApp());
@@ -35,7 +36,7 @@ class _NafasAppState extends State<NafasApp> {
           // the web app opens straight to a screen when the address carries one
           final f = Uri.base.fragment;
           if (f.isNotEmpty) return buildScreen(context, f);
-          return const WelcomeScreen();
+          return const LaunchScreen();
         }),
       ),
     );
