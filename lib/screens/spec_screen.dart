@@ -203,6 +203,8 @@ class SpecScreen extends StatelessWidget {
                   else
                     if (spec.code == 'S10')
                       ..._s10Cards(c)
+                    else if (spec.code == 'S09')
+                      ..._s09Cards(c)
                     else
                     for (var i = 0; i < spec.cards.length; i++)
                       if (_showCard(spec.cards[i], c) && !(spec.code == 'P17' && spec.cards[i].type == 'illustration'))
@@ -933,6 +935,118 @@ class SpecScreen extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  /// S09 — the symptom log: last seven days, symptom chips, severity bars.
+  List<Widget> _s09Cards(Content c) {
+    const days = ['S09_5', 'S09_6', 'S09_7', 'S09_8', 'S09_9', 'S09_10', 'S09_11'];
+    const goldDays = {2, 5};
+    const chips = ['S09_13', 'S09_14', 'S09_15', 'S09_16', 'S09_17'];
+    const bars = [Color(0xFF3E9B6E), Color(0xFFE3B54A), Color(0xFFE3B54A), Color(0xFFD8D0BC), Color(0xFFD8D0BC)];
+    return [
+      NafasCard(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(c.t('S09_4'),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+                  const SizedBox(height: 30),
+                  Row(
+                    children: [
+                      for (var i = 0; i < days.length; i++)
+                        Expanded(
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 108,
+                                height: 108,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: const Color(0xFFF2E7CE),
+                                  border: Border.all(color: const Color(0x80C8A24A), width: 2),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(c.t(days[i]),
+                                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 28, color: Color(0xFF4C5B53))),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 26),
+            Container(
+              width: 96,
+              height: 96,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)]),
+              ),
+              child: SvgPicture.asset('assets/svg/icons/S09_0.svg', width: 64, height: 64),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 26),
+      Text(c.t('S09_12'),
+          textAlign: TextAlign.end,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+      const SizedBox(height: 18),
+      Wrap(
+        spacing: 18,
+        runSpacing: 18,
+        children: [
+          for (var i = 0; i < chips.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+              decoration: BoxDecoration(
+                color: i == 2 ? null : const Color(0xFFFFFCF4),
+                gradient: i == 2
+                    ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)])
+                    : null,
+                border: Border.all(color: i == 2 ? const Color(0xFFE6C97F) : const Color(0x80C8A24A), width: 1.5),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: Text(c.t(chips[i]),
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w600,
+                      color: i == 2 ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+            ),
+        ],
+      ),
+      const SizedBox(height: 26),
+      NafasCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(c.t('S09_18'),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+            const SizedBox(height: 22),
+            Row(
+              children: [
+                for (var i = 0; i < bars.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 18),
+                  Expanded(child: Container(height: 30, decoration: BoxDecoration(color: bars[i], borderRadius: BorderRadius.circular(15)))),
+                ],
+              ],
+            ),
+            const SizedBox(height: 20),
+            Text(c.t('S09_19'),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, fontWeight: FontWeight.w500, color: Color(0xB30B4C3D))),
+          ],
+        ),
+      ),
+    ];
   }
 
   /// S10 — the reminder screen is built at runtime in the live app: a clock
