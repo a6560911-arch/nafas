@@ -5,9 +5,26 @@ import 'kit.dart';
 
 /// «نَفّوس» at the foot of a screen with his speech bubble.
 class MascotScene extends StatelessWidget {
-  const MascotScene({super.key, required this.speech});
+  const MascotScene({
+    super.key,
+    required this.speech,
+    this.mascotWidth = 330,
+    this.mascotHeight = 392,
+    this.mascotLeft = 40,
+    this.mascotBottom = 40,
+    this.bubbleLeft = 420,
+    this.bubbleTop = 170,
+    this.speechSize = 38,
+  });
 
   final String speech;
+  final double mascotWidth;
+  final double mascotHeight;
+  final double mascotLeft;
+  final double mascotBottom;
+  final double bubbleLeft;
+  final double bubbleTop;
+  final double speechSize;
 
   @override
   Widget build(BuildContext context) {
@@ -16,14 +33,14 @@ class MascotScene extends StatelessWidget {
       child: Stack(
         children: [
           Positioned(
-            left: 40,
-            bottom: 40,
-            child: const Mascot(width: 330, height: 392),
+            left: mascotLeft,
+            bottom: mascotBottom,
+            child: Mascot(width: mascotWidth, height: mascotHeight),
           ),
           Positioned(
-            left: 420,
+            left: bubbleLeft,
             right: 60,
-            top: 170,
+            top: bubbleTop,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 30),
               decoration: BoxDecoration(
@@ -42,8 +59,8 @@ class MascotScene extends StatelessWidget {
                 boxShadow: const [BoxShadow(color: Color(0x99000000), offset: Offset(0, 22), blurRadius: 40, spreadRadius: -18)],
               ),
               child: Text(speech,
-                  style: const TextStyle(
-                      fontFamily: NafasFonts.body, fontSize: 38, height: 1.55, color: Color(0xFF0B4C3D))),
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body, fontSize: speechSize, height: 1.55, color: const Color(0xFF0B4C3D))),
             ),
           ),
         ],

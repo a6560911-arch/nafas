@@ -23,6 +23,7 @@ flutter:
     - assets/svg/
     - assets/svg/screens/
     - assets/svg/icons/
+    - assets/svg/home/
     - assets/img/
     - assets/videos/
   fonts:

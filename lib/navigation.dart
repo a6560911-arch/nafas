@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'data/screen_specs.dart';
+import 'screens/badges_screen.dart';
+import 'screens/breathing_screens.dart';
+import 'screens/sort_game_screen.dart';
+import 'screens/certificate_screen.dart';
 import 'screens/home_adult_screen.dart';
 import 'screens/home_parent_screen.dart';
 import 'screens/journey_screen.dart';
@@ -88,6 +92,16 @@ Widget buildScreen(BuildContext context, String code) {
       return const HomeParentScreen();
     case 'C01':
       return const JourneyScreen();
+    case 'C02':
+      return const MeetScreen();
+    case 'C08':
+      return const SortGameScreen();
+    case 'C20':
+      return const BreatheScreen();
+    case 'C18':
+      return const CertificateScreen();
+    case 'C19':
+      return const BadgesScreen();
     default:
       final spec = kScreenSpecs[code];
       if (spec == null) {
