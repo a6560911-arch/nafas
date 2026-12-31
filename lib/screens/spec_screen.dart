@@ -32,6 +32,9 @@ const _goldCta = {
   'P12', 'P13', 'P14', 'P15', 'P20', 'P22', 'S03', 'S09', 'S10', 'S12',
 };
 
+/// screens whose cards lead nowhere, so the live app adds its own «كمّل»
+const _deadEnd = {'A03'};
+
 /// screens whose Continue pill sits up on the night panel, above «نَفّوس»
 const _panelCta = {'C09', 'P17'};
 
@@ -265,7 +268,7 @@ class SpecScreen extends StatelessWidget {
             // the live app only adds it where the screen has nothing else to
             // tap: any card, button or choice counts as a way forward
             if (spec.cta == null &&
-                spec.cards.isEmpty &&
+                (spec.cards.isEmpty || _deadEnd.contains(spec.code)) &&
                 spec.options.isEmpty &&
                 kCardTargets[spec.code] == null &&
                 nextScreen(spec.code) != null)
@@ -571,45 +574,71 @@ class SpecScreen extends StatelessWidget {
   }
 
   Widget _pillsCard(CardSpec card, Content c) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (card.title != null)
-          Text(c.t(card.title!),
-              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: NafasColors.ink)),
-        if (card.body != null) ...[
-          const SizedBox(height: 8),
-          Text(c.t(card.body!),
-              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
-        ],
-        const SizedBox(height: 18),
-        Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            for (var i = 0; i < card.pills.length; i++)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
-                decoration: BoxDecoration(
-                  gradient: i.isEven
-                      ? LinearGradient(colors: [Color(0xFF145F4B), NafasColors.hero])
-                      : null,
-                  color: i.isEven ? null : const Color(0xFFFFFCF4),
-                  borderRadius: BorderRadius.circular(50),
-                  border: Border.all(color: i.isEven ? NafasColors.gold2 : const Color(0x80C8A24A), width: 1.5),
+    // the live card puts its title over a row of cream chips, with the
+    // medicine mark at the far end of the row
+    return SizedBox(
+      width: double.infinity,
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (card.title != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    child: Text(c.t(card.title!),
+                        style: TextStyle(
+                            fontFamily: NafasFonts.body, fontSize: 50, height: 1.3, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+                  ),
+                Wrap(
+                  spacing: 18,
+                  runSpacing: 18,
+                  children: [
+                    for (final k in card.pills)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFFCF4),
+                          borderRadius: BorderRadius.circular(50),
+                          border: Border.all(color: const Color(0x80C8A24A), width: 1.5),
+                        ),
+                        child: Text(c.t(k),
+                            style: TextStyle(
+                                fontFamily: NafasFonts.body,
+                                fontSize: 36,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF0B4C3D))),
+                      ),
+                  ],
                 ),
-                child: Text(c.t(card.pills[i]),
-                    style: TextStyle(
-                        fontFamily: NafasFonts.body,
-                        fontSize: 36,
-                        fontWeight: FontWeight.w600,
-                        color: i.isEven ? const Color(0xFFFBF3DE) : NafasColors.ink)),
+              ],
+            ),
+          ),
+          if (card.icon != null) ...[
+            const SizedBox(width: 28),
+            Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  center: const Alignment(-0.4, -0.56),
+                  radius: 1.2,
+                  colors: [NafasColors.hero3, NafasColors.hero],
+                  stops: const [0.0, 0.7],
+                ),
+                border: Border.all(color: NafasColors.gold2, width: 2),
               ),
+              child: Center(child: SvgPicture.asset(card.icon!, width: 64, height: 64)),
+            ),
           ],
-        ),
-      ],
+        ],
+      ),
     );
   }
+
+
 
   /// Screens whose main button is the coral emergency button.
   static const _coralCta = {'S07', 'P18'};

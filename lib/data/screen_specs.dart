@@ -178,10 +178,10 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
-      CardSpec(type: 'pills', glyph: null, title: 'A03_4', body: null, icon: null, pills: ['A03_5', 'A03_6', 'A03_7', 'A03_8'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A03_9', body: null, icon: null, pills: ['A03_10', 'A03_11', 'A03_12'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A03_13', body: null, icon: null, pills: ['A03_14', 'A03_15', 'A03_16'], accent: null, tone: null, checked: false),
-      CardSpec(type: 'pills', glyph: null, title: 'A03_17', body: null, icon: null, pills: ['A03_18', 'A03_19', 'A03_20'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'pills', glyph: null, title: 'A03_4', body: null, icon: 'assets/svg/icons/A03_0.svg', pills: ['A03_5', 'A03_6', 'A03_7', 'A03_8'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'pills', glyph: null, title: 'A03_9', body: null, icon: 'assets/svg/icons/A03_1.svg', pills: ['A03_10', 'A03_11', 'A03_12'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'pills', glyph: null, title: 'A03_13', body: null, icon: 'assets/svg/icons/A03_2.svg', pills: ['A03_14', 'A03_15', 'A03_16'], accent: null, tone: null, checked: false),
+      CardSpec(type: 'pills', glyph: null, title: 'A03_17', body: null, icon: 'assets/svg/icons/A03_3.svg', pills: ['A03_18', 'A03_19', 'A03_20'], accent: null, tone: null, checked: false),
     ],
   ),
   'A04': ScreenSpec(
