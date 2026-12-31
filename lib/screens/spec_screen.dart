@@ -33,7 +33,7 @@ const _goldCta = {
 };
 
 /// screens whose cards lead nowhere, so the live app adds its own «كمّل»
-const _deadEnd = {'A03'};
+const _deadEnd = {'A03', 'P01', 'P09'};
 
 /// screens whose Continue pill sits up on the night panel, above «نَفّوس»
 const _panelCta = {'C09', 'P17'};
@@ -435,6 +435,8 @@ class SpecScreen extends StatelessWidget {
 
     return Container(
       child: NafasCard(
+        // the full-width art cards sit close to their frame, as in the live app
+        padding: card.type == 'illustration' ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(44, 40, 44, 40),
         onTap: tappable ? () => _cardTap(context, index) : null,
         child: inner,
       ),
