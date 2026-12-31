@@ -160,6 +160,8 @@ class SpecScreen extends StatelessWidget {
                 bottom: spec.hasNav ? 236 : 96,
                 child: NafasButton(
                   label: c.t(spec.cta!),
+                  // the detail sheets (A01a, A07c …) close with a gold button
+                  tone: RegExp(r'^[A-Z]\d\d[a-d]$').hasMatch(spec.code) ? NafasButtonTone.gold : NafasButtonTone.green,
                   onTap: () => _primary(context, spec.code),
                 ),
               ),
