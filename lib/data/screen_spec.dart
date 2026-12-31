@@ -2,7 +2,7 @@
 /// hand-drawn kit: a round icon and text, a medicine-circle and text, a row of
 /// answer pills, or a full-width illustration.
 class CardSpec {
-  const CardSpec({required this.type, this.glyph, this.title, this.body, this.icon, this.pills = const [], this.accent, this.tone, this.checked = false});
+  const CardSpec({required this.type, this.glyph, this.title, this.body, this.icon, this.pills = const [], this.accent, this.tone, this.checked = false, this.eyebrow, this.bgFrom, this.bgTo});
 
   final String type;
   final String? glyph;
@@ -13,6 +13,11 @@ class CardSpec {
   final String? accent;
   final String? tone;
   final bool checked;
+
+  /// Tinted cards (the green and blue treatment cards) bring their own colour.
+  final String? eyebrow;
+  final String? bgFrom;
+  final String? bgTo;
 }
 
 /// Everything one screen needs to draw itself.

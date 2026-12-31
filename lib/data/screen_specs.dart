@@ -245,6 +245,8 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],
     cards: [
+      CardSpec(type: 'tinted', glyph: null, title: 'A09_5', body: 'A09_6', icon: null, pills: [], accent: null, tone: null, checked: false, eyebrow: 'A09_4', bgFrom: '#1E7A5A', bgTo: '#0A3D30'),
+      CardSpec(type: 'tinted', glyph: null, title: 'A09_8', body: 'A09_9', icon: null, pills: [], accent: null, tone: null, checked: false, eyebrow: 'A09_7', bgFrom: '#3C6E8F', bgTo: '#1B3B52'),
       CardSpec(type: 'text', glyph: null, title: null, body: 'A09_10', icon: null, pills: [], accent: null, tone: null, checked: false),
     ],
   ),

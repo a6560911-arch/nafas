@@ -14,6 +14,47 @@ import '../widgets/nav_bar.dart';
 
 /// Draws any of the content screens from its spec: header art, title, the
 /// cards of that screen, «نَفّوس» with his line, the bottom bar and the button.
+/// The six screens the live app leaves without the gold flourish.
+const _noOrnament = {'S01', 'S04', 'S06', 'C01', 'C05', 'V01'};
+
+/// The gold rule with its diamond, drawn under the title.
+class _OrnamentRule extends StatelessWidget {
+  const _OrnamentRule();
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE6C97F);
+    return SizedBox(
+      width: 420,
+      height: 30,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            left: 0,
+            right: 60,
+            child: Container(height: 2, color: gold.withValues(alpha: .7)),
+          ),
+          Positioned(
+            left: 30,
+            child: Transform.rotate(
+              angle: 0.7854,
+              child: Container(width: 17, height: 17, color: gold),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            child: SizedBox(
+              width: 18,
+              child: Container(height: 2, color: gold.withValues(alpha: .7)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class SpecScreen extends StatelessWidget {
   const SpecScreen({super.key, required this.spec});
 
@@ -98,6 +139,16 @@ class SpecScreen extends StatelessWidget {
             if (spec.hasMascot)
               HeroPanel(code: spec.code),
 
+            // the gold flourish the live app draws under the title on almost
+            // every screen
+            if (!_noOrnament.contains(spec.code))
+              Positioned(
+                top: 388,
+                right: Directionality.of(context) == TextDirection.ltr ? null : 96,
+                left: Directionality.of(context) == TextDirection.ltr ? 96 : null,
+                child: const _OrnamentRule(),
+              ),
+
             // cards
             Positioned(
               top: spec.bodyTop,
@@ -109,6 +160,12 @@ class SpecScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 26),
                       child: _card(context, spec.cards[i], i),
+                    ),
+                  // the coral warning card the live app drops under the list
+                  if (_alerts.containsKey(spec.code))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 26),
+                      child: _alertCard(_alerts[spec.code]!, c),
                     ),
                   // the live app hangs a "watch the video" bar off this station
                   if (spec.code == 'C13')
@@ -160,9 +217,26 @@ class SpecScreen extends StatelessWidget {
                 bottom: spec.hasNav ? 236 : 96,
                 child: NafasButton(
                   label: c.t(spec.cta!),
-                  // the detail sheets (A01a, A07c …) close with a gold button
-                  tone: RegExp(r'^[A-Z]\d\d[a-d]$').hasMatch(spec.code) ? NafasButtonTone.gold : NafasButtonTone.green,
+                  // detail sheets close with a gold button, the two emergency
+                  // screens with a coral one, everything else green
+                  tone: _coralCta.contains(spec.code)
+                      ? NafasButtonTone.coral
+                      : (RegExp(r'^[A-Z]\d\d[a-d]$').hasMatch(spec.code) ? NafasButtonTone.gold : NafasButtonTone.green),
                   onTap: () => _primary(context, spec.code),
+                ),
+              ),
+
+            // the small "كمّل" link that sits under the button
+            if (spec.cta != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: (spec.hasNav ? 236 : 96) - 54,
+                child: GestureDetector(
+                  onTap: () => openScreen(context, nextScreen(spec.code)),
+                  child: Text(c.t('UI_NEXT'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w600, color: NafasColors.muted)),
                 ),
               ),
 
@@ -219,9 +293,18 @@ class SpecScreen extends StatelessWidget {
       'icon' => _iconCard(card, c),
       'med' => _medCard(card, c),
       'pills' => _pillsCard(card, c),
+      'tinted' => _tintedCard(card, c),
       'illustration' => _illustrationCard(card, c),
       _ => _textCard(card, c),
     };
+
+    // the tinted cards are their own surface, with no paper card around them
+    if (card.type == 'tinted') {
+      return GestureDetector(
+        onTap: tappable ? () => openScreen(context, cardTarget(spec.code, index)) : null,
+        child: inner,
+      );
+    }
 
     return Container(
       decoration: card.accent != null
@@ -259,9 +342,19 @@ class SpecScreen extends StatelessWidget {
         ),
         const SizedBox(width: 26),
         Expanded(
-          child: Text(card.title != null ? c.t(card.title!) : '',
-              style: TextStyle(
-                  fontFamily: NafasFonts.body, fontSize: 46, height: 1.4, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(card.title != null ? c.t(card.title!) : '',
+                  style: TextStyle(
+                      fontFamily: NafasFonts.body, fontSize: 46, height: 1.4, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+              if (card.body != null) ...[
+                const SizedBox(height: 6),
+                Text(c.t(card.body!),
+                    style: TextStyle(fontFamily: NafasFonts.body, fontSize: 32, height: 1.45, color: NafasColors.muted)),
+              ],
+            ],
+          ),
         ),
       ],
     );
@@ -422,12 +515,91 @@ class SpecScreen extends StatelessWidget {
     );
   }
 
+  /// Screens whose main button is the coral emergency button.
+  static const _coralCta = {'S07', 'P18'};
+
+  /// The warning card that sits under the list, with its two lines.
+  static const _alerts = {
+    'S07': ['S07_13', 'S07_14'],
+    'A15': ['A15_14', null],
+    'C11': ['C11_7', 'C11_8'],
+  };
+
+  Widget _alertCard(List<String?> keys, Content c) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 44, vertical: 38),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFF8A66), Color(0xFFD8452B)]),
+        borderRadius: BorderRadius.circular(44),
+        border: Border.all(color: const Color(0xFFE6C97F), width: 1.5),
+        boxShadow: const [BoxShadow(color: Color(0x99A3331C), offset: Offset(0, 26), blurRadius: 50, spreadRadius: -30)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (keys[0] != null)
+            Text(c.t(keys[0]!),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 46, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+          if (keys.length > 1 && keys[1] != null) ...[
+            const SizedBox(height: 8),
+            Text(c.t(keys[1]!),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 40, height: 1.5, fontWeight: FontWeight.w600, color: Color(0xFFFFF1E0))),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// A full-colour treatment card: eyebrow, big title and the line under it.
+  Widget _tintedCard(CardSpec card, Content c) {
+    Color hex(String? v, Color fallback) {
+      if (v == null) return fallback;
+      return Color(int.parse(v.replaceFirst('#', '0xFF')));
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 54, vertical: 60),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [hex(card.bgFrom, const Color(0xFF1E7A5A)), hex(card.bgTo, const Color(0xFF0A3D30))],
+        ),
+        borderRadius: BorderRadius.circular(48),
+        border: Border.all(color: const Color(0xFFE6C97F), width: 2),
+        boxShadow: const [BoxShadow(color: Color(0x803C280A), offset: Offset(0, 30), blurRadius: 50, spreadRadius: -28)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (card.eyebrow != null)
+            Text(c.t(card.eyebrow!),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, color: Color(0xCCFFFFFF))),
+          if (card.title != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, bottom: 12),
+              child: Text(c.t(card.title!),
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 66, height: 1.3, fontWeight: FontWeight.w700, color: Colors.white)),
+            ),
+          if (card.body != null)
+            Text(c.t(card.body!),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 38, height: 1.5, color: Color(0xEBFFFFFF))),
+        ],
+      ),
+    );
+  }
+
   Widget _illustrationCard(CardSpec card, Content c) {
     return Column(
       children: [
         SvgPicture.asset(card.icon!, width: 980),
         if (card.pills.isNotEmpty)
-          Row(
+          // the live markup lays these labels out left-to-right, under the art
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
             children: [
               for (final k in card.pills)
                 Expanded(
@@ -437,13 +609,16 @@ class SpecScreen extends StatelessWidget {
                           fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: NafasColors.muted)),
                 ),
             ],
+            ),
           ),
       ],
     );
   }
 
   Widget _textCard(CardSpec card, Content c) {
-    return Column(
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (card.title != null)
@@ -455,6 +630,7 @@ class SpecScreen extends StatelessWidget {
               style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: NafasColors.muted)),
         ],
       ],
+      ),
     );
   }
 
