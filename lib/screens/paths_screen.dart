@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../app_state.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
+import '../widgets/hero_panel.dart';
 import '../widgets/kit.dart';
 
 /// S02 — «نبدأ إزاي؟»: choose a path (adult, parent, child).
@@ -40,6 +41,7 @@ class PathsScreen extends StatelessWidget {
               child: DecoratedBox(decoration: const BoxDecoration(gradient: NafasGradients.pageTop)),
             ),
             Positioned(top: 0, left: 0, child: SvgPicture.asset('assets/svg/s02_header.svg', width: 1170, height: 560)),
+            HeroPanel(code: 'S02'),
 
             // emergency seal
             Positioned(
@@ -66,7 +68,6 @@ class PathsScreen extends StatelessWidget {
               ),
             ),
 
-            Positioned(top: 0, left: 0, right: 0, child: NafasStatusBar(time: c.t('S02_0'), onDark: true)),
 
             // title
             Positioned(

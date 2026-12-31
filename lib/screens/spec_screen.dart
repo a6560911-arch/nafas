@@ -114,6 +114,32 @@ class SpecScreen extends StatelessWidget {
             if (spec.hasMascot)
               HeroPanel(code: spec.code),
 
+            // the app's own Continue button on screens that have no button of
+            // their own and no forward card
+            if (spec.cta == null && !spec.hasNav && kCardTargets[spec.code] == null && nextScreen(spec.code) != null)
+              Positioned(
+                left: 72,
+                right: 72,
+                bottom: 520,
+                height: 132,
+                child: GestureDetector(
+                  onTap: () => openScreen(context, nextScreen(spec.code)!),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(66),
+                      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF12604C), Color(0xFF083B30)]),
+                      border: Border.all(color: const Color(0x8CE6C97F), width: 2),
+                      boxShadow: const [BoxShadow(color: Color(0xB303201A), offset: Offset(0, 18), blurRadius: 34, spreadRadius: -16)],
+                    ),
+                    child: Center(
+                      child: Text(c.t('UI_NEXT'),
+                          style: const TextStyle(
+                              fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w600, color: Color(0xFFF7EEDC))),
+                    ),
+                  ),
+                ),
+              ),
+
             // main button
             if (spec.cta != null)
               Positioned(

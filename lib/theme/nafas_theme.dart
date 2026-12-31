@@ -51,7 +51,7 @@ class NafasGradients {
   static const cardFace = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [NafasColors.card, NafasColors.card2],
+    colors: [NafasColors.sf, NafasColors.card2],
   );
 
   static const buttonGreen = LinearGradient(

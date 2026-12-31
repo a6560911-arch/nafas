@@ -60,7 +60,6 @@ class HomeAdultScreen extends StatelessWidget {
             ),
 
             // status bar and the theme/language buttons
-            Positioned(top: 0, left: 0, right: 0, child: NafasStatusBar(time: c.t('S04_30'), onDark: true)),
             const Positioned(top: 0, left: 0, right: 0, child: ChromeBar()),
 
             // brand
