@@ -1,3 +1,4 @@
+// The shared kit: cards, buttons, gold text, status bar, chips.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

@@ -1,3 +1,4 @@
+// The screen map: every screen code, what its cards and buttons open, and the three tab bars.
 import 'package:flutter/material.dart';
 
 import 'data/screen_specs.dart';

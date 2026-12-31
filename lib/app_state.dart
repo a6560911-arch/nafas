@@ -1,3 +1,4 @@
+// What the app remembers: path (adult/parent/child), language, dark mode, text size, finished stations.
 import 'package:flutter/material.dart';
 
 import 'content.dart';

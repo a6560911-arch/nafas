@@ -1,3 +1,4 @@
+// C18 — the certificate at the end of the journey.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

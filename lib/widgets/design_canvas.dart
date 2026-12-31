@@ -1,3 +1,4 @@
+// Scales the 1170 x 2532 design canvas onto the phone screen.
 import 'package:flutter/material.dart';
 
 /// Every Nafas screen is drawn on a 1170 x 2532 canvas (the size the whole

@@ -1,3 +1,4 @@
+// The breathing circle: four seconds in, six seconds out.
 import 'package:flutter/material.dart';
 
 import '../theme/nafas_theme.dart';

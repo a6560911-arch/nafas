@@ -1,3 +1,4 @@
+// The shape of a content screen: title, subtitle, cards, choices, seal.
 /// A card inside a screen body. Cards come in a few shapes, matching the
 /// hand-drawn kit: a round icon and text, a medicine-circle and text, a row of
 /// answer pills, or a full-width illustration.

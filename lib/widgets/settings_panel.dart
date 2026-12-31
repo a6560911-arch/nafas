@@ -1,3 +1,4 @@
+// The «اللغة والخط» sheet: language, text size and theme.
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';

@@ -1,3 +1,4 @@
+// The shared renderer for every screen that is described as data in screen_specs.dart.
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_svg/flutter_svg.dart';

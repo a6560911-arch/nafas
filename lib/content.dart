@@ -1,3 +1,4 @@
+// Looks up a string by key in the chosen language.
 import 'content_strings.dart';
 
 /// Language of the app. Arabic is the app's first language; English is a

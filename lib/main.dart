@@ -1,3 +1,4 @@
+// App entry: the MaterialApp, the RTL/LTR direction, and the theme switch.
 import 'package:flutter/material.dart';
 
 import 'app_state.dart';

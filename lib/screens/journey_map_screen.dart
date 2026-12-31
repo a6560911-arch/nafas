@@ -1,3 +1,4 @@
+// The station map drawing used by the journey screen.
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';

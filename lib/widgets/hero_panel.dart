@@ -1,3 +1,4 @@
+// Draws the night panel with «نَفّوس» and his speech bubble.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 

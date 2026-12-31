@@ -1,3 +1,4 @@
+// The palette, gradients and fonts of the hand-drawn night-green world.
 import 'package:flutter/material.dart';
 
 /// The Nafas palette, lifted from the app's own art direction:
