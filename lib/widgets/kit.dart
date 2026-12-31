@@ -138,6 +138,46 @@ class NafasButton extends StatelessWidget {
   }
 }
 
+/// The green "watch the video" bar the live app adds to the station, adult and
+/// parent screens; it opens V01.
+class VideoLinkButton extends StatelessWidget {
+  const VideoLinkButton({
+    super.key,
+    required this.label,
+    this.height = 150,
+    this.radius = 40,
+    this.fontSize = 38,
+    this.onTap,
+  });
+
+  final String label;
+  final double height;
+  final double radius;
+  final double fontSize;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: const Color(0xFF0E5C46),
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: const Color(0xCCE6C97F), width: 1.5),
+          boxShadow: const [BoxShadow(color: Color(0xB306281E), offset: Offset(0, 10), blurRadius: 20, spreadRadius: -12)],
+        ),
+        child: Center(
+          child: Text('▶  $label',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontFamily: NafasFonts.body, fontSize: fontSize, fontWeight: FontWeight.w600, color: const Color(0xFFF7EEDC))),
+        ),
+      ),
+    );
+  }
+}
+
 /// A cream paper card with the gold hairline border.
 class NafasCard extends StatelessWidget {
   const NafasCard({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(44, 40, 44, 40), this.onTap});

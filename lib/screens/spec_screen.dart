@@ -94,6 +94,10 @@ class SpecScreen extends StatelessWidget {
               ),
             ),
 
+            // mascot + speech
+            if (spec.hasMascot)
+              HeroPanel(code: spec.code),
+
             // cards
             Positioned(
               top: spec.bodyTop,
@@ -106,13 +110,21 @@ class SpecScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 26),
                       child: _card(context, spec.cards[i], i),
                     ),
+                  // the live app hangs a "watch the video" bar off this station
+                  if (spec.code == 'C13')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 34),
+                      child: VideoLinkButton(
+                        label: c.t('V01_8'),
+                        height: 150,
+                        radius: 75,
+                        fontSize: 46,
+                        onTap: () => openScreen(context, 'V01'),
+                      ),
+                    ),
                 ],
               ),
             ),
-
-            // mascot + speech
-            if (spec.hasMascot)
-              HeroPanel(code: spec.code),
 
             // the app's own Continue button on screens that have no button of
             // their own and no forward card

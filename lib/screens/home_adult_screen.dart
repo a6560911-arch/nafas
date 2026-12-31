@@ -314,6 +314,11 @@ class HomeAdultScreen extends StatelessWidget {
                       Expanded(child: _tile(context, 7, 'S04_22', 'S04_23', 'A08', false)),
                     ],
                   ),
+                  const SizedBox(height: 26),
+                  VideoLinkButton(
+                    label: c.t('V01_12'),
+                    onTap: () => openScreen(context, 'V01'),
+                  ),
                 ],
               ),
             ),

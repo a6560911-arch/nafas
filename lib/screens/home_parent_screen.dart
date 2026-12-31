@@ -159,6 +159,11 @@ class HomeParentScreen extends StatelessWidget {
                   _iconCard(context, 'assets/svg/home/s05_5.svg', 'S05_14', 'S05_15', 'A13'),
                   const SizedBox(height: 28),
                   _iconCard(context, 'assets/svg/home/s05_6.svg', 'S05_16', 'S05_17', 'S09'),
+                  const SizedBox(height: 26),
+                  VideoLinkButton(
+                    label: c.t('V01_12'),
+                    onTap: () => openScreen(context, 'V01'),
+                  ),
                 ],
               ),
             ),
