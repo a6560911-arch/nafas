@@ -201,6 +201,9 @@ class SpecScreen extends StatelessWidget {
                         ),
                       )
                   else
+                    if (spec.code == 'S10')
+                      ..._s10Cards(c)
+                    else
                     for (var i = 0; i < spec.cards.length; i++)
                       if (_showCard(spec.cards[i], c) && !(spec.code == 'P17' && spec.cards[i].type == 'illustration'))
                       Padding(
@@ -279,7 +282,7 @@ class SpecScreen extends StatelessWidget {
               Positioned(
                 left: 88,
                 right: 88,
-                bottom: _panelCta.contains(spec.code) ? 520 : (spec.hasNav ? 236 : 96),
+                bottom: spec.code == 'S10' ? 150 : (_panelCta.contains(spec.code) ? 520 : (spec.hasNav ? 236 : 96)),
                 child: NafasButton(
                   label: c.t(spec.cta!),
                   height: _panelCta.contains(spec.code) ? 92 : 128,
@@ -930,6 +933,116 @@ class SpecScreen extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  /// S10 — the reminder screen is built at runtime in the live app: a clock
+  /// card with the weekday row, the reminder line, and a switch.
+  List<Widget> _s10Cards(Content c) {
+    const days = ['S10_6', 'S10_7', 'S10_8', 'S10_9', 'S10_10', 'S10_11', 'S10_12'];
+    return [
+      Container(
+        padding: const EdgeInsets.fromLTRB(40, 70, 40, 70),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFBF3E2),
+          borderRadius: BorderRadius.circular(44),
+          border: Border.all(color: const Color(0x6BC8A24A), width: 1.5),
+          boxShadow: const [BoxShadow(color: Color(0x2E3C280A), offset: Offset(0, 24), blurRadius: 44, spreadRadius: -20)],
+        ),
+        child: Column(
+          children: [
+            Text(c.t('S10_4'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontFamily: NafasFonts.display, fontSize: 210, height: 1.1, color: Color(0xFF0B4C3D))),
+            const SizedBox(height: 6),
+            Text(c.t('S10_5'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 40, fontWeight: FontWeight.w400, color: Color(0xFF0B4C3D))),
+            const SizedBox(height: 36),
+            Container(height: 2, color: const Color(0x33C8A24A)),
+            const SizedBox(height: 20),
+            Text('الساعة',
+                textAlign: TextAlign.end,
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w500, color: Color(0x8C0B4C3D))),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < days.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  Container(
+                    width: 66,
+                    height: 66,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i == 4 ? const Color(0xFF0B4C3D) : const Color(0xFFF6EBD2),
+                      border: Border.all(color: const Color(0x66C8A24A), width: 1.5),
+                    ),
+                    child: Text(c.t(days[i]),
+                        style: TextStyle(
+                            fontFamily: NafasFonts.body,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w600,
+                            color: i == 4 ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 26),
+      NafasCard(
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(c.t('S10_13'),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+                  const SizedBox(height: 8),
+                  Text(c.t('S10_14'),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 38, height: 1.5, fontWeight: FontWeight.w400, color: Color(0xB30B4C3D))),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 26),
+      NafasCard(
+        padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(c.t('S10_15'),
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 48, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
+            ),
+            Container(
+              width: 130,
+              height: 74,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF145F4B), Color(0xFF0A3D30)]),
+                border: Border.all(color: const Color(0xFFE6C97F), width: 2),
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Container(width: 58, height: 58, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFFFBEBBF))),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 24),
+      Text(c.t('S10_16'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.5, color: Color(0xB3F7EEDC))),
+    ];
   }
 
   /// The live app leaves out any row whose copy is empty in this language.
