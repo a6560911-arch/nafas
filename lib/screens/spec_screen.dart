@@ -224,7 +224,7 @@ class SpecScreen extends StatelessWidget {
                       )
                   else
                     if (spec.code == 'S10')
-                      ..._s10Cards(c)
+                      ..._s10Cards(c, app.isDark)
                     else if (spec.code == 'S09')
                       ..._s09Cards(c)
                     else if (spec.code == 'S03')
@@ -1206,13 +1206,17 @@ class SpecScreen extends StatelessWidget {
 
   /// S10 — the reminder screen is built at runtime in the live app: a clock
   /// card with the weekday row, the reminder line, and a switch.
-  List<Widget> _s10Cards(Content c) {
+  List<Widget> _s10Cards(Content c, bool dark) {
     const days = ['S10_6', 'S10_7', 'S10_8', 'S10_9', 'S10_10', 'S10_11', 'S10_12'];
+    // The clock card follows the theme in the live app: cream by day, the dark
+    // card surface at night.
+    final face = dark ? const Color(0xFF173A2F) : const Color(0xFFFBF3E2);
+    final ink = dark ? const Color(0xFFF3EADA) : const Color(0xFF0B4C3D);
     return [
       Container(
         padding: const EdgeInsets.fromLTRB(40, 70, 40, 70),
         decoration: BoxDecoration(
-          color: const Color(0xFFFBF3E2),
+          color: face,
           borderRadius: BorderRadius.circular(44),
           border: Border.all(color: const Color(0x6BC8A24A), width: 1.5),
           boxShadow: const [BoxShadow(color: Color(0x2E3C280A), offset: Offset(0, 24), blurRadius: 44, spreadRadius: -20)],
@@ -1221,17 +1225,17 @@ class SpecScreen extends StatelessWidget {
           children: [
             Text(c.t('S10_4'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: NafasFonts.display, fontSize: 210, height: 1.1, color: Color(0xFF0B4C3D))),
+                style: TextStyle(fontFamily: NafasFonts.display, fontSize: 210, height: 1.1, color: ink)),
             const SizedBox(height: 6),
             Text(c.t('S10_5'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 40, fontWeight: FontWeight.w400, color: Color(0xFF0B4C3D))),
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 40, fontWeight: FontWeight.w400, color: ink)),
             const SizedBox(height: 36),
             Container(height: 2, color: const Color(0x33C8A24A)),
             const SizedBox(height: 20),
-            const Text('الساعة',
+            Text('الساعة',
                 textAlign: TextAlign.end,
-                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w500, color: Color(0x8C0B4C3D))),
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w500, color: ink.withValues(alpha: .55))),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1244,7 +1248,7 @@ class SpecScreen extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: i == 4 ? const Color(0xFF0B4C3D) : const Color(0xFFF6EBD2),
+                      color: i == 4 ? ink : (dark ? const Color(0xFF1D463A) : const Color(0xFFF6EBD2)),
                       border: Border.all(color: const Color(0x66C8A24A), width: 1.5),
                     ),
                     child: Text(c.t(days[i]),
@@ -1252,7 +1256,7 @@ class SpecScreen extends StatelessWidget {
                             fontFamily: NafasFonts.body,
                             fontSize: 28,
                             fontWeight: FontWeight.w600,
-                            color: i == 4 ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+                            color: i == 4 ? face : ink)),
                   ),
                 ],
               ],
