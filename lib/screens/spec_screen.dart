@@ -153,7 +153,7 @@ class SpecScreen extends StatelessWidget {
               ),
 
             // back, on the screens that have one
-            if (spec.hasBack) Positioned(top: 132, right: 72, child: const NafasBackButton()),
+            if (spec.hasBack) const Positioned(top: 132, right: 72, child: NafasBackButton()),
 
             // title
             Positioned(
@@ -170,7 +170,7 @@ class SpecScreen extends StatelessWidget {
                   if (spec.sub != null) ...[
                     const SizedBox(height: 14),
                     Text(c.t(spec.sub!),
-                        style: TextStyle(
+                        style: const TextStyle(
                             fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                   ],
                 ],
@@ -282,15 +282,14 @@ class SpecScreen extends StatelessWidget {
             if (spec.cta == null &&
                 (spec.cards.isEmpty || _deadEnd.contains(spec.code)) &&
                 spec.options.isEmpty &&
-                kCardTargets[spec.code] == null &&
-                nextScreen(spec.code) != null)
+                kCardTargets[spec.code] == null)
               Positioned(
                 left: 72,
                 right: 72,
                 bottom: spec.code == 'S08' ? 260 : 520,
                 height: 132,
                 child: GestureDetector(
-                  onTap: () => _go(context, spec.code == 'S08' ? 'A13' : nextScreen(spec.code)!),
+                  onTap: () => _go(context, spec.code == 'S08' ? 'A13' : nextScreen(spec.code)),
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(66),
@@ -300,7 +299,7 @@ class SpecScreen extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(c.t('UI_NEXT'),
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w600, color: Color(0xFFF7EEDC))),
                     ),
                   ),
@@ -380,14 +379,6 @@ class SpecScreen extends StatelessWidget {
     return i < 0 ? 0 : i;
   }
 
-  Widget _homeBar() => Center(
-        child: Container(
-          width: 300,
-          height: 9,
-          decoration: BoxDecoration(color: NafasColors.hero.withValues(alpha: .3), borderRadius: BorderRadius.circular(5)),
-        ),
-      );
-
   /// «اللغة والخط» in «حسابي» opens the language, text-size and theme panel.
   void _cardTap(BuildContext context, int index) {
     if (spec.code == 'S11' && index == 2) {
@@ -451,13 +442,11 @@ class SpecScreen extends StatelessWidget {
       );
     }
 
-    return Container(
-      child: NafasCard(
-        // the full-width art cards sit close to their frame, as in the live app
-        padding: card.type == 'illustration' ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(44, 40, 44, 40),
-        onTap: tappable ? () => _cardTap(context, index) : null,
-        child: inner,
-      ),
+    return NafasCard(
+      // the full-width art cards sit close to their frame, as in the live app
+      padding: card.type == 'illustration' ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(44, 40, 44, 40),
+      onTap: tappable ? () => _cardTap(context, index) : null,
+      child: inner,
     );
   }
 
@@ -473,14 +462,14 @@ class SpecScreen extends StatelessWidget {
             shape: BoxShape.circle,
             gradient: coral
                 ? const RadialGradient(center: Alignment(-0.36, -0.52), radius: 1.2, colors: [Color(0xFFFF8E6B), Color(0xFFD8452B)])
-                : LinearGradient(begin: Alignment(-0.6, -0.8), end: Alignment(0.6, 0.8), colors: [Color(0xFF145F4B), NafasColors.hero]),
+                : LinearGradient(begin: const Alignment(-0.6, -0.8), end: const Alignment(0.6, 0.8), colors: [const Color(0xFF145F4B), NafasColors.hero]),
             border: Border.all(color: NafasColors.gold2, width: 2),
           ),
           child: Center(
             child: card.icon != null
                 ? SvgPicture.asset(card.icon!, width: 46, height: 46)
                 : Text(card.glyph != null ? c.t(card.glyph!) : '',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
           ),
         ),
@@ -518,8 +507,8 @@ class SpecScreen extends StatelessWidget {
           height: 112,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment(-0.6, -0.8),
-              end: Alignment(0.6, 0.8),
+              begin: const Alignment(-0.6, -0.8),
+              end: const Alignment(0.6, 0.8),
               colors: [NafasColors.hero3, NafasColors.hero],
             ),
             borderRadius: BorderRadius.circular(34),
@@ -529,7 +518,7 @@ class SpecScreen extends StatelessWidget {
             child: card.icon != null
                 ? SvgPicture.asset(card.icon!, width: 62, height: 62)
                 : Text(card.glyph != null ? c.t(card.glyph!) : '',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFFF3D99B))),
           ),
         ),
@@ -573,17 +562,17 @@ class SpecScreen extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: 34),
+        const SizedBox(width: 34),
         Container(
           width: 128,
           height: 128,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: RadialGradient(
-              center: Alignment(-0.4, -0.56),
+              center: const Alignment(-0.4, -0.56),
               radius: 1.2,
               colors: [NafasColors.hero3, NafasColors.hero],
-              stops: [0.0, 0.7],
+              stops: const [0.0, 0.7],
             ),
             border: Border.all(color: NafasColors.gold2, width: 3),
           ),
@@ -624,11 +613,11 @@ class SpecScreen extends StatelessWidget {
                           border: Border.all(color: const Color(0x80C8A24A), width: 1.5),
                         ),
                         child: Text(c.t(k),
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontFamily: NafasFonts.body,
                                 fontSize: 36,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF0B4C3D))),
+                                color: Color(0xFF0B4C3D))),
                       ),
                   ],
                 ),
@@ -1107,7 +1096,6 @@ class SpecScreen extends StatelessWidget {
   /// S09 — the symptom log: last seven days, symptom chips, severity bars.
   List<Widget> _s09Cards(Content c) {
     const days = ['S09_5', 'S09_6', 'S09_7', 'S09_8', 'S09_9', 'S09_10', 'S09_11'];
-    const goldDays = {2, 5};
     const chips = ['S09_13', 'S09_14', 'S09_15', 'S09_16', 'S09_17'];
     const bars = [Color(0xFF3E9B6E), Color(0xFFE3B54A), Color(0xFFE3B54A), Color(0xFFD8D0BC), Color(0xFFD8D0BC)];
     return [
@@ -1241,9 +1229,9 @@ class SpecScreen extends StatelessWidget {
             const SizedBox(height: 36),
             Container(height: 2, color: const Color(0x33C8A24A)),
             const SizedBox(height: 20),
-            Text('الساعة',
+            const Text('الساعة',
                 textAlign: TextAlign.end,
-                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w500, color: Color(0x8C0B4C3D))),
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w500, color: Color(0x8C0B4C3D))),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1409,7 +1397,7 @@ class _Seal extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(label,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
             ),
           ),
@@ -1600,7 +1588,7 @@ class _OrderGameState extends State<_OrderGame> {
               },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                transform: _shaking == i ? (Matrix4.identity()..translate(10.0, 0, 0)) : Matrix4.identity(),
+                transform: _shaking == i ? (Matrix4.identity()..translateByDouble(10.0, 0, 0, 1)) : Matrix4.identity(),
                 decoration: BoxDecoration(
                   gradient: i < _step
                       ? const LinearGradient(

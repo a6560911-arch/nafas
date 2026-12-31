@@ -21,7 +21,7 @@ class DesignCanvas extends StatelessWidget {
         // extra space fall outside the frame, the way the web build does.
         final mismatch = (sx - sy).abs() / (sx > sy ? sx : sy) > 0.08;
         final transform = mismatch
-            ? (Matrix4.identity()..scale(sx > sy ? sx : sy))
+            ? (Matrix4.identity()..scaleByDouble(sx > sy ? sx : sy, sx > sy ? sx : sy, 1, 1))
             : Matrix4.diagonal3Values(sx, sy, 1);
         return ClipRect(
           child: OverflowBox(

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
-import '../content.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
@@ -121,7 +120,7 @@ class JourneyMapScreen extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [NafasColors.sf, const Color(0xFFF4E8D1)],
                   ),
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(72), topRight: Radius.circular(72)),
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(72), topRight: Radius.circular(72)),
                 ),
                 child: Stack(
                   children: [

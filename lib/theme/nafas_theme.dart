@@ -25,19 +25,19 @@ class NafasColors {
   static Color get hero => _c(0xFF0A3D30, 0xFF0A2A22);
   static Color get hero2 => _c(0xFF0B4C3D, 0xFF0D3B2F);
   static Color get hero3 => _c(0xFF1C7A60, 0xFF12523F);
-  static Color get mint => Color(0xFF8FD8C2);
+  static Color get mint => const Color(0xFF8FD8C2);
   // gold
-  static Color get gold => Color(0xFFC8A24A);
-  static Color get gold2 => Color(0xFFE6C97F);
-  static Color get gold3 => Color(0xFF9A7628);
+  static Color get gold => const Color(0xFFC8A24A);
+  static Color get gold2 => const Color(0xFFE6C97F);
+  static Color get gold3 => const Color(0xFF9A7628);
   static Color get sand => _c(0xFFEBDCC0, 0xFF1D3B33);
   static Color get sand2 => _c(0xFFDFCBAA, 0xFF28493E);
   // coral
-  static Color get coral => Color(0xFFFF6B4A);
-  static Color get coral2 => Color(0xFFD8452B);
+  static Color get coral => const Color(0xFFFF6B4A);
+  static Color get coral2 => const Color(0xFFD8452B);
 
-  static Color get goldLine => Color(0x8FC8A24A);
-  static Color get heroText => dark ? Color(0xFFF3EADA) : Color(0xD1F7EEDC);
+  static Color get goldLine => const Color(0x8FC8A24A);
+  static Color get heroText => dark ? const Color(0xFFF3EADA) : const Color(0xD1F7EEDC);
 }
 
 class NafasFonts {
@@ -64,8 +64,8 @@ class NafasGradients {
   static LinearGradient get buttonGreen => LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF1B8A6C), NafasColors.hero3, NafasColors.hero],
-    stops: [0.0, 0.46, 1.0],
+    colors: [const Color(0xFF1B8A6C), NafasColors.hero3, NafasColors.hero],
+    stops: const [0.0, 0.46, 1.0],
   );
 
   static const buttonGold = LinearGradient(

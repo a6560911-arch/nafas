@@ -31,8 +31,8 @@ class HomeAdultScreen extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [NafasColors.sf, Color(0xFFF7EDD8), Color(0xFFF1E3C8)],
-                    stops: [0.0, 0.6, 1.0],
+                    colors: [NafasColors.sf, const Color(0xFFF7EDD8), const Color(0xFFF1E3C8)],
+                    stops: const [0.0, 0.6, 1.0],
                   ),
                 ),
               ),
@@ -68,10 +68,10 @@ class HomeAdultScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('S04_0'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 66, height: 1)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 66, height: 1)),
                   const SizedBox(height: 8),
                   Text(c.t('S04_1'),
-                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 22, letterSpacing: 2, color: Color(0x99F7EEDC))),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 22, letterSpacing: 2, color: Color(0x99F7EEDC))),
                 ],
               ),
             ),
@@ -127,7 +127,7 @@ class HomeAdultScreen extends StatelessWidget {
                           fontFamily: NafasFonts.body, fontSize: 64, fontWeight: FontWeight.w600, color: NafasColors.onHero, height: 1.3)),
                   const SizedBox(height: 10),
                   Text(c.t('S04_4'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 28, letterSpacing: .5, color: Color(0x9EF7EEDC))),
                 ],
               ),
@@ -144,7 +144,7 @@ class HomeAdultScreen extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [NafasColors.card, Color(0xFFF7ECD6)],
+                    colors: [NafasColors.card, const Color(0xFFF7ECD6)],
                   ),
                   borderRadius: BorderRadius.circular(48),
                   border: Border.all(color: const Color(0x66C8A24A), width: 1.5),
@@ -164,11 +164,11 @@ class HomeAdultScreen extends StatelessWidget {
                                   fontFamily: NafasFonts.body, fontSize: 24, letterSpacing: 4, fontWeight: FontWeight.w600, color: NafasColors.gold3)),
                           const SizedBox(height: 10),
                           Text(c.t('S04_6'),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 86, height: 1.2, color: Color(0xFF0B3B30))),
                           const SizedBox(height: 6),
                           Text('${c.t('S04_7')}\n${c.t('S04_8')}',
-                              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 29, height: 1.6, color: Color(0xFF4A5A52))),
+                              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 29, height: 1.6, color: Color(0xFF4A5A52))),
                         ],
                       ),
                     ),
@@ -186,10 +186,10 @@ class HomeAdultScreen extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(c.t('S04_9'),
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontFamily: NafasFonts.body, fontSize: 74, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30), height: 1)),
                                 Text(c.t('S04_10'),
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontFamily: NafasFonts.body, fontSize: 22, letterSpacing: 2, color: Color(0xFF7A8880))),
                               ],
                             ),
@@ -246,7 +246,7 @@ class HomeAdultScreen extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [NafasColors.hero3, Color(0xFF083A2E)],
+                          colors: [NafasColors.hero3, const Color(0xFF083A2E)],
                         ),
                         borderRadius: BorderRadius.circular(40),
                         boxShadow: const [BoxShadow(color: Color(0x9903201A), offset: Offset(0, 28), blurRadius: 46, spreadRadius: -22)],
@@ -274,7 +274,7 @@ class HomeAdultScreen extends StatelessWidget {
                                         fontFamily: NafasFonts.body, fontSize: 38, fontWeight: FontWeight.w600, color: NafasColors.onHero)),
                                 const SizedBox(height: 8),
                                 Text(c.t('S04_14'),
-                                    style: TextStyle(fontFamily: NafasFonts.body, fontSize: 25, color: Color(0x99F7EEDC))),
+                                    style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 25, color: Color(0x99F7EEDC))),
                               ],
                             ),
                           ),
@@ -331,16 +331,16 @@ class HomeAdultScreen extends StatelessWidget {
                   Container(
                     width: 10,
                     height: 10,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF7FD8B6),
-                      boxShadow: const [BoxShadow(color: Color(0x337FD8B6), blurRadius: 0, spreadRadius: 5)],
+                      color: Color(0xFF7FD8B6),
+                      boxShadow: [BoxShadow(color: Color(0x337FD8B6), blurRadius: 0, spreadRadius: 5)],
                     ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(c.t('S04_24'),
-                        style: TextStyle(fontFamily: NafasFonts.body, fontSize: 25, color: Color(0xFF7A8880))),
+                        style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 25, color: Color(0xFF7A8880))),
                   ),
                 ],
               ),
@@ -367,7 +367,7 @@ class HomeAdultScreen extends StatelessWidget {
                       SvgPicture.asset('assets/svg/home/s04_8.svg', width: 30, height: 30),
                       const SizedBox(height: 2),
                       Text(c.t('S04_25'),
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                     ],
                   ),
@@ -400,7 +400,7 @@ class HomeAdultScreen extends StatelessWidget {
     return Row(
       children: [
         Text(title,
-            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30))),
+            style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30))),
         const SizedBox(width: 18),
         Expanded(
           child: Container(
@@ -425,7 +425,7 @@ class HomeAdultScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [NafasColors.card, Color(0xFFF6EBD4)],
+            colors: [NafasColors.card, const Color(0xFFF6EBD4)],
           ),
           borderRadius: BorderRadius.circular(40),
           border: Border.all(color: emergency ? const Color(0x66D8452B) : const Color(0x59C8A24A), width: 1.5),
@@ -448,10 +448,10 @@ class HomeAdultScreen extends StatelessWidget {
             ),
             const SizedBox(height: 22),
             Text(c.t(titleKey),
-                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30))),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30))),
             const SizedBox(height: 6),
             Text(c.t(subKey),
-                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 24, color: Color(0xFF6B7A72))),
+                style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 24, color: Color(0xFF6B7A72))),
           ],
         ),
       ),

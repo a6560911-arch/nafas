@@ -28,7 +28,6 @@ class BreathingOrb extends StatefulWidget {
 
 class _BreathingOrbState extends State<BreathingOrb> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 10));
-  bool _inhaling = true;
 
   @override
   void initState() {
@@ -59,7 +58,6 @@ class _BreathingOrbState extends State<BreathingOrb> with SingleTickerProviderSt
         final t = _c.value;
         // 0 → 0.4 grows (in-breath, 4s), 0.4 → 1 shrinks (out-breath, 6s)
         final scale = t < 0.4 ? 0.86 + 0.14 * (t / 0.4) : 1.0 - 0.14 * ((t - 0.4) / 0.6);
-        final inhaling = t < 0.4;
         return Container(
           width: widget.size,
           height: widget.size,

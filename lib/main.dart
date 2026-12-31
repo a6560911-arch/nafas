@@ -4,7 +4,6 @@ import 'app_state.dart';
 import 'theme/nafas_theme.dart';
 import 'navigation.dart';
 import 'screens/launch_screen.dart';
-import 'screens/welcome_screen.dart';
 
 void main() => runApp(const NafasApp());
 

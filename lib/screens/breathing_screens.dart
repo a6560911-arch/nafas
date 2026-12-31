@@ -39,7 +39,7 @@ class MeetScreen extends StatelessWidget {
               right: 0,
               child: Center(child: BreathingOrb(inLabel: c.t('C02_4'), outLabel: c.t('C02_5'))),
             ),
-            HeroPanel(code: 'C02'),
+            const HeroPanel(code: 'C02'),
             Positioned(
               left: 88,
               right: 88,
@@ -62,10 +62,10 @@ class MeetScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           GoldText(c.t(titleKey),
-              style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+              style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
           const SizedBox(height: 14),
           Text(c.t(subKey),
-              style: TextStyle(
+              style: const TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
         ],
       ),
@@ -145,10 +145,10 @@ class _BreatheScreenState extends State<BreatheScreen> with SingleTickerProvider
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C20_2'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C20_3'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -217,7 +217,7 @@ class _BreatheScreenState extends State<BreatheScreen> with SingleTickerProvider
                 ],
               ),
             ),
-            HeroPanel(code: 'C20'),
+            const HeroPanel(code: 'C20'),
           ],
         ),
       ),
@@ -229,7 +229,7 @@ class _BreatheScreenState extends State<BreatheScreen> with SingleTickerProvider
       height: 76,
       padding: const EdgeInsets.symmetric(horizontal: 34),
       decoration: BoxDecoration(
-        gradient: filled ? LinearGradient(colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)]) : null,
+        gradient: filled ? const LinearGradient(colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)]) : null,
         color: filled ? null : const Color(0xFFFFFCF4),
         borderRadius: BorderRadius.circular(38),
         border: Border.all(color: filled ? NafasColors.gold2 : const Color(0x80C8A24A), width: 1.5),

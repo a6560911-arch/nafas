@@ -10,6 +10,11 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # The Flutter SDK this project was built with marks package:flutter/material
+    # deprecated in favour of its own material_ui package. The code uses the
+    # standard Flutter import so it builds anywhere; this keeps the note quiet.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**

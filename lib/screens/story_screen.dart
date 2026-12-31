@@ -5,7 +5,6 @@ import '../app_state.dart';
 import '../navigation.dart';
 import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
-import '../widgets/kit.dart';
 
 /// C05 — «شجرة النَفَس»: the illustrated story screen with its own hero art,
 /// the play pill, the step card and the closing button.
@@ -300,7 +299,7 @@ class StoryScreen extends StatelessWidget {
               bottom: 150,
               height: 128,
               child: GestureDetector(
-                onTap: () => openScreen(context, nextScreen('C05') ?? 'C06'),
+                onTap: () => openScreen(context, nextScreen('C05')),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(64),

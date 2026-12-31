@@ -6,8 +6,6 @@ import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
 import '../widgets/hero_panel.dart';
-import '../widgets/nav_bar.dart';
-import '../navigation.dart';
 
 /// C19 — the badge shelf.
 class BadgesScreen extends StatelessWidget {
@@ -53,10 +51,10 @@ class BadgesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C19_2'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C19_3'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -100,14 +98,14 @@ class BadgesScreen extends StatelessWidget {
                     ),
                     child: Center(
                       child: Text(c.t('C19_4'),
-                          style: TextStyle(fontFamily: NafasFonts.body, fontSize: 62, color: const Color(0xFF0B4C3D))),
+                          style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 62, color: Color(0xFF0B4C3D))),
                     ),
                   ),
                   const SizedBox(width: 28),
                   Expanded(
                     child: Text(
                       c.t('C19_16').replaceFirst(RegExp(r'[٠-٩0-9]+'), arNum(app.stationsDone.clamp(0, 6), app.isArabic)),
-                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: const Color(0xFF0B4C3D)),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 44, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D)),
                     ),
                   ),
                 ],
@@ -160,7 +158,7 @@ class BadgesScreen extends StatelessWidget {
         const SizedBox(height: 16),
         Text(c.t(badge[1]),
             textAlign: TextAlign.center,
-            style: TextStyle(fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
+            style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 36, fontWeight: FontWeight.w600, color: Color(0xFF0B4C3D))),
       ],
     );
   }

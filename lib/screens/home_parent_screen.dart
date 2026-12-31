@@ -55,7 +55,7 @@ class HomeParentScreen extends StatelessWidget {
                       SvgPicture.asset('assets/svg/home/s05_4.svg', width: 30, height: 30),
                       const SizedBox(height: 2),
                       Text(c.t('S05_1'),
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                     ],
                   ),
@@ -72,10 +72,10 @@ class HomeParentScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('S05_2'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('S05_3'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -107,15 +107,15 @@ class HomeParentScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(c.t('S05_4'),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 32, fontWeight: FontWeight.w600, color: Color(0xFFF3D99B))),
                           const SizedBox(height: 6),
                           Text(c.t('S05_5'),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 56, fontWeight: FontWeight.w700, color: Color(0xFFFCF7EC))),
                           const SizedBox(height: 10),
                           Text(c.t('S05_6'),
-                              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: Color(0xCCF7EEDC))),
+                              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, height: 1.6, color: Color(0xCCF7EEDC))),
                           const SizedBox(height: 28),
                           Row(
                             children: [
@@ -166,7 +166,7 @@ class HomeParentScreen extends StatelessWidget {
               ),
             ),
 
-            HeroPanel(code: 'S05'),
+            const HeroPanel(code: 'S05'),
 
             Positioned(
               left: 0,
@@ -194,7 +194,7 @@ class HomeParentScreen extends StatelessWidget {
       child: GestureDetector(
         onTap: () => openScreen(context, target),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
@@ -208,7 +208,7 @@ class HomeParentScreen extends StatelessWidget {
           child: Column(
             children: [
               Text(c.t(numberKey),
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontFamily: NafasFonts.display, fontSize: 92, height: 1, color: Color(0xFF0B4C3D))),
               const SizedBox(height: 8),
               Text(c.t(labelKey),
@@ -233,8 +233,8 @@ class HomeParentScreen extends StatelessWidget {
               height: 112,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment(-0.6, -0.8),
-                  end: Alignment(0.6, 0.8),
+                  begin: const Alignment(-0.6, -0.8),
+                  end: const Alignment(0.6, 0.8),
                   colors: [NafasColors.hero3, NafasColors.hero],
                 ),
                 borderRadius: BorderRadius.circular(34),

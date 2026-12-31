@@ -27,7 +27,6 @@ class _SortGameScreenState extends State<SortGameScreen> {
     final app = AppScope.of(context);
     final c = app.content;
     final spec = kScreenSpecs['C08']!;
-    final item = spec.cards.isNotEmpty ? spec.cards.first : null;
 
     return Scaffold(
       backgroundColor: NafasColors.sf2,
@@ -53,10 +52,10 @@ class _SortGameScreenState extends State<SortGameScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('C08_2'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('C08_3'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
@@ -134,7 +133,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
                 ),
               ),
 
-            HeroPanel(code: 'C08'),
+            const HeroPanel(code: 'C08'),
 
             Positioned(
                 left: 88,
@@ -173,7 +172,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
         child: Center(
           child: Text(label,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                   fontFamily: NafasFonts.body, fontSize: 42, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
         ),
       ),

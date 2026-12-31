@@ -107,10 +107,10 @@ class _JourneyScreenState extends State<JourneyScreen> {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [NafasColors.sf, Color(0xFFF4E8D1)],
+                    colors: [NafasColors.sf, const Color(0xFFF4E8D1)],
                   ),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(72)),
-                  boxShadow: [BoxShadow(color: Color(0x9902100D), offset: Offset(0, -34), blurRadius: 70, spreadRadius: -24)],
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(72)),
+                  boxShadow: const [BoxShadow(color: Color(0x9902100D), offset: Offset(0, -34), blurRadius: 70, spreadRadius: -24)],
                 ),
                 child: Stack(
                   children: [
@@ -138,11 +138,11 @@ class _JourneyScreenState extends State<JourneyScreen> {
                                   fontFamily: NafasFonts.body, fontSize: 25, letterSpacing: 5, fontWeight: FontWeight.w600, color: NafasColors.gold3)),
                           const SizedBox(height: 2),
                           Text(c.t('${_stationContentPrefix(_shown.number)}_2'),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFF0B3B30), height: 1.2)),
                           const SizedBox(height: 8),
                           Text(_stepsLabel(_shown.screens.length, app.isArabic),
-                              style: TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: Color(0xFF5A6A62))),
+                              style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 30, color: Color(0xFF5A6A62))),
                         ],
                       ),
                     ),
@@ -181,7 +181,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
                 child: Center(
                   child: Text(c.t('C01_3'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                 ),
               ),
             ),
@@ -230,7 +230,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
   }
 
   String _stationSvg(String state) {
-    final head = '<svg width="216" height="216" viewBox="0 0 216 216" xmlns="http://www.w3.org/2000/svg">'
+    const head = '<svg width="216" height="216" viewBox="0 0 216 216" xmlns="http://www.w3.org/2000/svg">'
         '<defs><radialGradient id="disc" cx="38%" cy="30%" r="80%">'
         '<stop offset="0" stop-color="#FFFBEE"/><stop offset="60%" stop-color="#F5E7C8"/><stop offset="100%" stop-color="#E2CBA0"/>'
         '</radialGradient>'

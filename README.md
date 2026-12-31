@@ -1,50 +1,77 @@
-# Nafas (نَفَس)
+# نَفَس · Nafas
 
-نَفَس — صاحبك في الربو. An offline asthma-awareness app for children, adults and parents,
-built as one Flutter project for Android and the web.
+تطبيق «نَفَس» — صاحبك في الربو. تطبيق واحد مكتوب بـ Flutter للأطفال والكبار والأهل،
+يعمل على أندرويد وعلى الويب، ويشتغل من غير إنترنت.
 
-## What it is
+**Nafas** is an asthma-awareness app for children, adults and parents. It is one Flutter
+project that runs on Android and on the web, entirely offline.
 
-- Three paths from the first screen: «عندي ربو» (adult), «ابني أو بنتي عنده ربو» (parent),
-  and «أنا صغير وعايز ألعب» (child, an eight-station journey with lessons, mini-games,
-  quizzes, badges and a certificate).
-- Arabic first, with a full English mode. Light and dark.
-- All content lives in the app; there is no server and no network call.
-- Every word is in `lib/content_strings.dart`, one key per string, exactly as the app was
-  written; nothing clinical is hard-coded into a widget.
+---
 
-## Layout
+## بالعربي
 
+### التطبيق بيعمل إيه
+من أول شاشة بيختار المستخدم طريقه: «عندي ربو» للكبار، «ابني أو بنتي عنده ربو» للأهل،
+أو «أنا صغير وعايز ألعب» للطفل (رحلة من ٨ محطات فيها دروس وألعاب وأسئلة وشارات وشهادة).
+اللغتين عربي وإنجليزي، ووضع نهاري وليلي، وكل الكلام جوه التطبيق — مفيش سيرفر ومفيش أي طلب شبكة.
+
+### شكل المشروع
 ```
 lib/
-  main.dart              app entry
-  app_state.dart         chosen path, language, theme
-  navigation.dart        the screen map: which card or button opens what
-  content.dart           reads a string by key in the chosen language
-  content_strings.dart   every string, Arabic and English
+  main.dart                 نقطة البداية وضبط الاتجاه (RTL/LTR)
+  app_state.dart            المسار واللغة والوضع الليلي وحجم الخط
+  navigation.dart           خريطة الشاشات: أي كارت أو زرار بيفتح إيه
+  content.dart              قراءة أي نص بالمفتاح حسب اللغة
+  content_strings.dart      كل نصوص التطبيق بالعربي والإنجليزي، مفتاح لكل جملة
   data/
-    screen_spec.dart     the shape of a content screen
-    screen_specs.dart    one entry per screen: its strings, cards and icons
-  theme/nafas_theme.dart the palette, gradients and fonts of the hand-drawn world
-  widgets/               the shared kit: cards, buttons, chrome, mascot, nav bar
-  screens/               the hand-written screens (welcome, paths, journey map, quizzes)
-assets/
-  svg/                   the drawn world: mascot, screen headers, card icons
-  fonts/                 Alexandria, Aref Ruqaa, Lemonada
-  img/, videos/          paper grain, app icon, the two videos
-legacy_web/              the earlier HTML/CSS/JS build of the same app, kept for reference
+    screen_spec.dart        شكل الشاشة الواحدة (عنوان، كروت، أيقونات)
+    screen_specs.dart       تعريف كل شاشة من الشاشات
+    panels.dart             لوحة «نَفّوس» الليلية لكل شاشة
+  theme/nafas_theme.dart    الألوان والتدرجات والخطوط
+  widgets/                  العناصر المشتركة: الكروت، الأزرار، نَفّوس، شريط التابات
+  screens/                  الشاشات المكتوبة بخط اليد (الترحيب، المسارات، الخريطة، الألعاب)
+assets/                     الرسم (SVG)، الخطوط، الأيقونة، الفيديوهات
+legacy_web/                 نسخة الويب القديمة من نفس التطبيق، محفوظة للمراجعة
+test/widget_test.dart       اختبار بسيط إن التطبيق بيفتح
 ```
 
-## Run
-
+### التشغيل
 ```
 flutter pub get
-flutter run -d chrome      # or: flutter run -d <device>
+flutter run -d chrome          # أو flutter run -d <اسم الجهاز>
+flutter build apk --release
+flutter build web --release
+```
+
+---
+
+## In English
+
+### What the app does
+The first screen asks which path fits: **adult** («عندي ربو»), **parent** («ابني أو بنتي عنده ربو»),
+or **child** («أنا صغير وعايز ألعب»), an eight-station journey with lessons, mini-games, quizzes,
+badges and a certificate. Arabic and English, light and dark, everything bundled in the app:
+no server, no network call, no account.
+
+### Project structure
+The tree above is the whole app. Screens that share a layout are described as data in
+`lib/data/screen_specs.dart` and drawn by `lib/screens/spec_screen.dart`; screens with their own
+behaviour (the journey map, the quizzes, the sort game, the breathing exercise, the certificate,
+the badge shelf, the video) are hand-written widgets in `lib/screens/`. All copy lives in
+`lib/content_strings.dart`, one key per string, so no clinical text is hard-coded in a widget.
+
+Screens are drawn on the 1170 × 2532 canvas they were designed on and scaled to the phone
+(`lib/widgets/design_canvas.dart`), so proportions match the original build.
+
+### Run it
+```
+flutter pub get
+flutter run -d chrome
 flutter build apk --release
 ```
 
-## Design
+`flutter analyze` is clean.
 
-The look is the app's own art direction: a night-green world, gold light on cream paper,
-drawn hills, stars and the mascot «نَفّوس». Screens are drawn on the same 1170 × 2532 canvas
-they were designed on and scaled to the phone, so proportions match the original build.
+### legacy_web
+`legacy_web/` holds the earlier HTML/CSS/JS build of the same app, kept for reference only.
+The Flutter app does not use it.

@@ -41,7 +41,7 @@ class PathsScreen extends StatelessWidget {
               child: DecoratedBox(decoration: BoxDecoration(gradient: NafasGradients.pageTop)),
             ),
             Positioned(top: 0, left: 0, child: SvgPicture.asset('assets/svg/s02_header.svg', width: 1170, height: 560)),
-            HeroPanel(code: 'S02'),
+            const HeroPanel(code: 'S02'),
 
             // emergency seal
             Positioned(
@@ -62,7 +62,7 @@ class PathsScreen extends StatelessWidget {
                     SvgPicture.string(_bolt, width: 30, height: 30),
                     const SizedBox(height: 2),
                     Text(c.t('S02_1'),
-                        style: TextStyle(fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+                        style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                   ],
                 ),
               ),
@@ -78,10 +78,10 @@ class PathsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GoldText(c.t('S02_2'),
-                      style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                      style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
                   const SizedBox(height: 14),
                   Text(c.t('S02_3'),
-                      style: TextStyle(fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
+                      style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                 ],
               ),
             ),
@@ -108,8 +108,8 @@ class PathsScreen extends StatelessWidget {
                             height: 112,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
-                                begin: Alignment(-0.6, -0.8),
-                                end: Alignment(0.6, 0.8),
+                                begin: const Alignment(-0.6, -0.8),
+                                end: const Alignment(0.6, 0.8),
                                 colors: [NafasColors.hero3, NafasColors.hero],
                               ),
                               borderRadius: BorderRadius.circular(34),

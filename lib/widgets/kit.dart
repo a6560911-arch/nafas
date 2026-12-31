@@ -105,8 +105,8 @@ class NafasButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: gradient,
           borderRadius: BorderRadius.circular(height / 2),
-          boxShadow: [
-            const BoxShadow(color: Color(0x4D031A14), offset: Offset(0, 30), blurRadius: 50, spreadRadius: -20),
+          boxShadow: const [
+            BoxShadow(color: Color(0x4D031A14), offset: Offset(0, 30), blurRadius: 50, spreadRadius: -20),
           ],
         ),
         child: Stack(

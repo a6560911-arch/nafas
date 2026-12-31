@@ -38,7 +38,7 @@ class CertificateScreen extends StatelessWidget {
               left: 96,
               right: 96,
               child: GoldText(c.t('C18_2'),
-                  style: TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
+                  style: const TextStyle(fontFamily: NafasFonts.display, fontWeight: FontWeight.w700, fontSize: 92, height: 1.15)),
             ),
 
             // the certificate
@@ -72,12 +72,12 @@ class CertificateScreen extends StatelessWidget {
                     children: [
                       Text(c.t('C18_3'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 38, letterSpacing: 4, color: Color(0xFF8A7439))),
                       const SizedBox(height: 10),
                       Text(c.t('C18_4'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.display, fontSize: 130, height: 1.5, color: Color(0xFF0B4C3D))),
                       Container(
                         height: 1,
@@ -92,7 +92,7 @@ class CertificateScreen extends StatelessWidget {
                       const SizedBox(height: 10),
                       Text(c.t('C18_6'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 90, fontWeight: FontWeight.w700, color: Color(0xFF0B4C3D))),
                       const SizedBox(height: 20),
                       Text(c.t('C18_7'),
@@ -108,7 +108,7 @@ class CertificateScreen extends StatelessWidget {
               ),
             ),
 
-            HeroPanel(code: 'C18'),
+            const HeroPanel(code: 'C18'),
 
             Positioned(
               left: 88,

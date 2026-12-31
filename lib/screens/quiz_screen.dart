@@ -155,8 +155,8 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                   child: Center(
                     child: Text(c.t(spec.seal!),
-                        style: TextStyle(
-                            fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: const Color(0xFFFFF6E6))),
+                        style: const TextStyle(
+                            fontFamily: NafasFonts.body, fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
                   ),
                 ),
               ),
@@ -174,8 +174,8 @@ class _QuizScreenState extends State<QuizScreen> {
                   if (spec.sub != null) ...[
                     const SizedBox(height: 14),
                     Text(c.t(spec.sub!),
-                        style: TextStyle(
-                            fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: const Color(0xD1F7EEDC))),
+                        style: const TextStyle(
+                            fontFamily: NafasFonts.body, fontSize: 34, height: 1.55, fontWeight: FontWeight.w300, color: Color(0xD1F7EEDC))),
                   ],
                 ],
               ),
@@ -325,7 +325,7 @@ class _QuizScreenState extends State<QuizScreen> {
           onTap: () => _answer(i),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            transform: picked && !right && _shake ? (Matrix4.identity()..translate(10.0, 0, 0)) : Matrix4.identity(),
+            transform: picked && !right && _shake ? (Matrix4.identity()..translateByDouble(10.0, 0, 0, 1)) : Matrix4.identity(),
             padding: const EdgeInsets.symmetric(horizontal: 54, vertical: 50),
             decoration: BoxDecoration(
               gradient: right
