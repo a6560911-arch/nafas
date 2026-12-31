@@ -191,11 +191,17 @@ class SpecScreen extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(child: _card(context, spec.cards[r], r)),
+                            Expanded(
+                              child: spec.code == 'C07'
+                                  ? _TriggerTile(card: spec.cards[r], child: _c07Tile(context, spec.cards[r]))
+                                  : _card(context, spec.cards[r], r),
+                            ),
                             const SizedBox(width: 26),
                             Expanded(
                               child: r + 1 < spec.cards.length
-                                  ? _card(context, spec.cards[r + 1], r + 1)
+                                  ? (spec.code == 'C07'
+                                      ? _TriggerTile(card: spec.cards[r + 1], child: _c07Tile(context, spec.cards[r + 1]))
+                                      : _card(context, spec.cards[r + 1], r + 1))
                                   : const SizedBox(),
                             ),
                           ],
@@ -368,6 +374,25 @@ class SpecScreen extends StatelessWidget {
       return;
     }
     openScreen(context, cardTarget(spec.code, index));
+  }
+
+  /// C07's tiles: a 120px icon over its label, on the cream card.
+  Widget _c07Tile(BuildContext context, CardSpec card) {
+    final c = AppScope.of(context).content;
+    return NafasCard(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 44),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (card.icon != null) SvgPicture.asset(card.icon!, width: 120, height: 120),
+          const SizedBox(height: 10),
+          Text(card.pills.isNotEmpty ? c.t(card.pills.first) : '',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontFamily: NafasFonts.body, fontSize: 42, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+        ],
+      ),
+    );
   }
 
   Widget _card(BuildContext context, CardSpec card, int index) {
@@ -1572,6 +1597,41 @@ class _OrderGameState extends State<_OrderGame> {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// C07 — a sound tile that can be picked and unpicked, with the gold ring the
+/// live app draws around the chosen ones.
+class _TriggerTile extends StatefulWidget {
+  const _TriggerTile({required this.card, required this.child});
+
+  final CardSpec card;
+  final Widget child;
+
+  @override
+  State<_TriggerTile> createState() => _TriggerTileState();
+}
+
+class _TriggerTileState extends State<_TriggerTile> {
+  bool _on = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => setState(() => _on = !_on),
+      child: AnimatedScale(
+        duration: const Duration(milliseconds: 150),
+        scale: _on ? 1.03 : 1,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(color: _on ? const Color(0xFFE6C97F) : Colors.transparent, width: 5),
+          ),
+          child: widget.child,
+        ),
+      ),
     );
   }
 }
