@@ -6,7 +6,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 
 /// C18 — the certificate at the end of the child journey.
 class CertificateScreen extends StatelessWidget {
@@ -110,7 +110,7 @@ class CertificateScreen extends StatelessWidget {
               ),
             ),
 
-            Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t('C18_10'))),
+            HeroPanel(code: 'C18'),
 
             Positioned(
               left: 88,

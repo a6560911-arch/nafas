@@ -8,7 +8,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 
 /// C08 — «لعبة الفرز»: one thing at a time, and the child says whether it
 /// irritates the chest or not.
@@ -115,7 +115,7 @@ class _SortGameScreenState extends State<SortGameScreen> {
                 ),
               ),
 
-            Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t('C08_8'), mascotWidth: 360, mascotHeight: 430)),
+            HeroPanel(code: 'C08'),
 
             if (_picked != null)
               Positioned(

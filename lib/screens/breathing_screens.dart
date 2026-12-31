@@ -8,7 +8,7 @@ import '../widgets/breathing_orb.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 
 /// C02 — «أنا نَفَس»: the first meeting, with one slow breath.
 class MeetScreen extends StatelessWidget {
@@ -41,7 +41,7 @@ class MeetScreen extends StatelessWidget {
               right: 0,
               child: Center(child: BreathingOrb(inLabel: c.t('C02_4'), outLabel: c.t('C02_5'))),
             ),
-            Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t('C02_7'), mascotWidth: 380, mascotHeight: 450)),
+            HeroPanel(code: 'C02'),
             Positioned(
               left: 88,
               right: 88,
@@ -134,12 +134,7 @@ class BreatheScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: MascotScene(speech: c.t('C20_8'), mascotWidth: 360, mascotHeight: 430),
-            ),
+            HeroPanel(code: 'C20'),
           ],
         ),
       ),

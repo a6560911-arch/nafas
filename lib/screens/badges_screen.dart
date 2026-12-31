@@ -6,7 +6,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 import '../widgets/nav_bar.dart';
 import '../navigation.dart';
 
@@ -84,7 +84,7 @@ class BadgesScreen extends StatelessWidget {
               ),
             ),
 
-            Positioned(left: 0, right: 0, bottom: 196, child: MascotScene(speech: c.t('C19_17'))),
+            HeroPanel(code: 'C19'),
 
             Positioned(
               left: 0,

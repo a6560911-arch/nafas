@@ -7,7 +7,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 import '../widgets/nav_bar.dart';
 
 /// S05 — the parent home: the week at a glance, the three numbers, the two
@@ -163,7 +163,7 @@ class HomeParentScreen extends StatelessWidget {
               ),
             ),
 
-            Positioned(left: 0, right: 0, bottom: 196, child: MascotScene(speech: c.t('S05_22'))),
+            HeroPanel(code: 'S05'),
 
             Positioned(
               left: 0,

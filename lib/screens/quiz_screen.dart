@@ -9,7 +9,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 
 /// The quiz screens: one question, three answers (or true/false), a praise
 /// line when the answer is right, and a gold button to go on.
@@ -209,7 +209,7 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
 
             if (spec.hasMascot && spec.bubble != null && !_right)
-              Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t(spec.bubble!))),
+              HeroPanel(code: spec.code),
 
             if (spec.cta != null)
               Positioned(

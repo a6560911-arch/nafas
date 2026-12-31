@@ -9,7 +9,7 @@ import '../theme/nafas_theme.dart';
 import '../widgets/design_canvas.dart';
 import '../widgets/chrome_bar.dart';
 import '../widgets/kit.dart';
-import '../widgets/mascot_scene.dart';
+import '../widgets/hero_panel.dart';
 import '../widgets/nav_bar.dart';
 
 /// Draws any of the content screens from its spec: header art, title, the
@@ -111,8 +111,8 @@ class SpecScreen extends StatelessWidget {
             ),
 
             // mascot + speech
-            if (spec.hasMascot && spec.bubble != null)
-              Positioned(left: 0, right: 0, bottom: 0, child: MascotScene(speech: c.t(spec.bubble!))),
+            if (spec.hasMascot)
+              HeroPanel(code: spec.code),
 
             // main button
             if (spec.cta != null)
