@@ -197,8 +197,8 @@ const Map<String, ScreenSpec> kScreenSpecs = {
     ],
   ),
   'A05': ScreenSpec(
-    code: 'A05', title: 'A05_2', sub: 'A05_3', cta: null, bubble: 'A05_19',
-    time: 'A05_0', seal: 'A05_1', hasNav: false, hasBack: false, hasMascot: true,
+    code: 'A05', title: 'A05_2', sub: 'A05_3', cta: null, bubble: null,
+    time: 'A05_0', seal: 'A05_1', hasNav: false, hasBack: false, hasMascot: false,
     bodyTop: 560.0, titleTop: 210.0, titleSize: 92.0,
     bgHeight: 500.0, pageTop: null, pageBottom: null,
     optionType: null, options: [],

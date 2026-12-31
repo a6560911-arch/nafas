@@ -61,7 +61,10 @@ class StoryScreen extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  Container(
+                  // the station chip leads back to the map, as in the live app
+                  GestureDetector(
+                    onTap: () => openScreen(context, 'C01'),
+                    child: Container(
                     height: 64,
                     padding: const EdgeInsets.symmetric(horizontal: 26),
                     decoration: BoxDecoration(
@@ -74,6 +77,7 @@ class StoryScreen extends StatelessWidget {
                           style: const TextStyle(
                               fontFamily: NafasFonts.body, fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: 0.5, color: Color(0xFF0B4C3D))),
                     ),
+                  ),
                   ),
                   const Spacer(),
                   const SizedBox(width: 96),

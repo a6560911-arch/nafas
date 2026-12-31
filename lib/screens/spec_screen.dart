@@ -208,6 +208,10 @@ class SpecScreen extends StatelessWidget {
                       ..._s09Cards(c)
                     else if (spec.code == 'S03')
                       ..._s03Cards(c)
+                    else if (spec.code == 'A05')
+                      _A05Control(spec: spec)
+                    else if (spec.code == 'C14')
+                      _OrderGame(spec: spec)
                     else
                     for (var i = 0; i < spec.cards.length; i++)
                       if (_showCard(spec.cards[i], c) && !(spec.code == 'P17' && spec.cards[i].type == 'illustration'))
@@ -454,34 +458,9 @@ class SpecScreen extends StatelessWidget {
 
   /// A checkable line: the gold-bordered box and the item.
   Widget _checkCard(CardSpec card, Content c) {
-    return Row(
-      children: [
-        Container(
-          width: 80,
-          height: 80,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: card.checked
-                ? const LinearGradient(colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)])
-                : null,
-            color: card.checked ? null : const Color(0xFFFFFCF4),
-            border: Border.all(color: card.checked ? NafasColors.gold2 : NafasColors.gold, width: card.checked ? 2 : 3),
-          ),
-          child: Center(
-            child: card.checked
-                ? const Text('✓', style: TextStyle(fontSize: 44, color: Colors.white, height: 1))
-                : const SizedBox.shrink(),
-          ),
-        ),
-        const SizedBox(width: 24),
-        Expanded(
-          child: Text(card.title != null ? c.t(card.title!) : '',
-              style: TextStyle(
-                  fontFamily: NafasFonts.body, fontSize: 46, fontWeight: FontWeight.w700, color: NafasColors.ink)),
-        ),
-      ],
-    );
+    return _CheckTile(label: card.title != null ? c.t(card.title!) : '', initial: card.checked);
   }
+
 
   Widget _iconCard(CardSpec card, Content c) {
     return Row(
@@ -1362,6 +1341,237 @@ class _Seal extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+}
+
+/// A05 — «اختبار التحكّم»: four questions, each answered «لأ» or «أيوه», and a
+/// result card that fills itself in once all four are answered.
+class _A05Control extends StatefulWidget {
+  const _A05Control({required this.spec});
+
+  final ScreenSpec spec;
+
+  @override
+  State<_A05Control> createState() => _A05ControlState();
+}
+
+class _A05ControlState extends State<_A05Control> {
+  final List<int?> _answers = List<int?>.filled(4, null);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context).content;
+    final rows = widget.spec.cards.where((x) => x.type == 'qrow').toList();
+    final done = _answers.where((x) => x != null).length == rows.length;
+    final yes = _answers.where((x) => x == 1).length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < rows.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 22),
+            child: NafasCard(
+              padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 40),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(c.t(rows[i].title!),
+                        style: TextStyle(fontFamily: NafasFonts.body, fontSize: 44, height: 1.5, color: NafasColors.ink)),
+                  ),
+                  for (var k = 0; k < rows[i].pills.length; k++)
+                    Padding(
+                      padding: EdgeInsets.only(right: k == 0 ? 0 : 12, left: k == 0 ? 12 : 0),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _answers[i] = k),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 22),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            gradient: _answers[i] == k
+                                ? const LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [Color(0xFF145F4B), Color(0xFF0A3D30)])
+                                : null,
+                            color: _answers[i] == k ? null : const Color(0xFFFFFCF4),
+                            border: Border.all(
+                                color: _answers[i] == k ? const Color(0xFFE6C97F) : const Color(0x80C8A24A), width: 1.5),
+                          ),
+                          child: Text(c.t(rows[i].pills[k]),
+                              style: TextStyle(
+                                  fontFamily: NafasFonts.body,
+                                  fontSize: 36,
+                                  fontWeight: FontWeight.w600,
+                                  color: _answers[i] == k ? const Color(0xFFFBF3DE) : const Color(0xFF0B4C3D))),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+                begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF0D4A3B), Color(0xFF062E24)]),
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(color: const Color(0xFFE6C97F), width: 2),
+          ),
+          child: Column(
+            children: [
+              Text(c.t('A05_16'),
+                  style: const TextStyle(fontFamily: NafasFonts.body, fontSize: 32, color: Color(0xFFF3D99B))),
+              const SizedBox(height: 6),
+              Text(c.t(done ? (yes > 0 ? 'A05_17' : 'A05_21') : 'A05_23'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontFamily: NafasFonts.body, fontSize: 64, fontWeight: FontWeight.w700, color: Color(0xFFFCF7EC))),
+              const SizedBox(height: 6),
+              Text('${c.t(done ? (yes > 0 ? 'A05_18' : 'A05_22') : 'A05_24')} · ${c.t('A05_19')}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontFamily: NafasFonts.body, fontSize: 32, height: 1.5, color: Color(0xD9F7EEDC))),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One line of a checklist: the live app lets the person tick and untick it.
+class _CheckTile extends StatefulWidget {
+  const _CheckTile({required this.label, required this.initial});
+
+  final String label;
+  final bool initial;
+
+  @override
+  State<_CheckTile> createState() => _CheckTileState();
+}
+
+class _CheckTileState extends State<_CheckTile> {
+  late bool _on = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => setState(() => _on = !_on),
+      child: Row(
+        children: [
+          Container(
+            width: 80,
+            height: 80,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              gradient: _on ? const LinearGradient(colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)]) : null,
+              color: _on ? null : const Color(0xFFFFFCF4),
+              border: Border.all(color: _on ? NafasColors.gold2 : NafasColors.gold, width: _on ? 2 : 3),
+            ),
+            child: Center(
+              child: _on ? const Text('✓', style: TextStyle(fontSize: 44, color: Colors.white, height: 1)) : const SizedBox.shrink(),
+            ),
+          ),
+          const SizedBox(width: 24),
+          Expanded(
+            child: Text(widget.label,
+                style: TextStyle(fontFamily: NafasFonts.body, fontSize: 46, fontWeight: FontWeight.w700, color: NafasColors.ink)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// C14 — «رتّب الخطوات»: the steps have to be tapped in the right order. Each
+/// right tap turns the row green; a wrong one shakes.
+class _OrderGame extends StatefulWidget {
+  const _OrderGame({required this.spec});
+
+  final ScreenSpec spec;
+
+  @override
+  State<_OrderGame> createState() => _OrderGameState();
+}
+
+class _OrderGameState extends State<_OrderGame> {
+  int _step = 0;
+  int? _shaking;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context).content;
+    final rows = widget.spec.cards.where((x) => x.type == 'num').toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < rows.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 26),
+            child: GestureDetector(
+              onTap: () {
+                if (i == _step) {
+                  setState(() => _step += 1);
+                } else {
+                  setState(() => _shaking = i);
+                  Future.delayed(const Duration(milliseconds: 620), () {
+                    if (mounted) setState(() => _shaking = null);
+                  });
+                }
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                transform: _shaking == i ? (Matrix4.identity()..translate(10.0, 0, 0)) : Matrix4.identity(),
+                decoration: BoxDecoration(
+                  gradient: i < _step
+                      ? const LinearGradient(
+                          begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3E9B6E), Color(0xFF1E6A4B)])
+                      : null,
+                  borderRadius: BorderRadius.circular(36),
+                ),
+                child: NafasCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 40),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 92,
+                        height: 92,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                              begin: const Alignment(-0.6, -0.8),
+                              end: const Alignment(0.6, 0.8),
+                              colors: [const Color(0xFF145F4B), NafasColors.hero]),
+                          border: Border.all(color: NafasColors.gold2, width: 2),
+                        ),
+                        child: Center(
+                          child: Text(rows[i].glyph != null ? c.t(rows[i].glyph!) : '',
+                              style: const TextStyle(
+                                  fontFamily: NafasFonts.body, fontSize: 50, fontWeight: FontWeight.w700, color: Color(0xFFFFF6E6))),
+                        ),
+                      ),
+                      const SizedBox(width: 26),
+                      Expanded(
+                        child: Text(rows[i].title != null ? c.t(rows[i].title!) : '',
+                            style: TextStyle(
+                                fontFamily: NafasFonts.body,
+                                fontSize: 46,
+                                height: 1.4,
+                                fontWeight: FontWeight.w700,
+                                color: i < _step ? const Color(0xFFFFF6E6) : NafasColors.ink)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
