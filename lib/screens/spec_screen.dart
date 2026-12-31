@@ -27,7 +27,7 @@ const _noOrnament = {'S01', 'S04', 'S06', 'C01', 'C05', 'V01'};
 const _goldCta = {
   'A01a', 'A01b', 'A01c', 'A02', 'A04a', 'A04b', 'A04c', 'A07a', 'A07b',
   'A07c', 'A07d', 'A08', 'A09a', 'A09b', 'A11', 'A14', 'A16', 'A20', 'C02',
-  'C04', 'C06', 'C10', 'C12', 'C14', 'C16', 'C17', 'C18', 'P06', 'P08', 'P11',
+  'C04', 'C06', 'C07', 'C10', 'C12', 'C14', 'C16', 'C17', 'C18', 'P06', 'P08', 'P11',
   'P12', 'P13', 'P14', 'P15', 'P20', 'P22', 'S03', 'S09', 'S10', 'S12',
 };
 
@@ -170,11 +170,30 @@ class SpecScreen extends StatelessWidget {
               right: 72,
               child: Column(
                 children: [
-                  for (var i = 0; i < spec.cards.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 26),
-                      child: _card(context, spec.cards[i], i),
-                    ),
+                  // C07 lays its six sound tiles out two by two
+                  if (spec.code == 'C07')
+                    for (var r = 0; r < spec.cards.length; r += 2)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 26),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _card(context, spec.cards[r], r)),
+                            const SizedBox(width: 26),
+                            Expanded(
+                              child: r + 1 < spec.cards.length
+                                  ? _card(context, spec.cards[r + 1], r + 1)
+                                  : const SizedBox(),
+                            ),
+                          ],
+                        ),
+                      )
+                  else
+                    for (var i = 0; i < spec.cards.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 26),
+                        child: _card(context, spec.cards[i], i),
+                      ),
                   // the coral warning card the live app drops under the list
                   if (_alerts.containsKey(spec.code))
                     Padding(
@@ -878,7 +897,7 @@ class SpecScreen extends StatelessWidget {
   Widget _illustrationCard(CardSpec card, Content c) {
     return Column(
       children: [
-        SvgPicture.asset(card.icon!, width: 980),
+        SvgPicture.asset(card.icon!, width: double.tryParse(card.tone ?? '') ?? 980),
         if (card.pills.isNotEmpty)
           // the live markup lays these labels out left-to-right, under the art
           Directionality(
