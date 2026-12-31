@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'data/screen_specs.dart';
 import 'screens/home_adult_screen.dart';
+import 'screens/home_parent_screen.dart';
 import 'screens/journey_screen.dart';
 import 'screens/paths_screen.dart';
 import 'screens/quiz_screen.dart';
@@ -83,6 +84,8 @@ Widget buildScreen(BuildContext context, String code) {
       return const PathsScreen();
     case 'S04':
       return const HomeAdultScreen();
+    case 'S05':
+      return const HomeParentScreen();
     case 'C01':
       return const JourneyScreen();
     default:
